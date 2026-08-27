@@ -76,7 +76,7 @@ html::-webkit-scrollbar{display:none}
 :root{--bg:#fffaf2;--paper:#fffefa;--ink:#35231d;--muted:#8c7d75;--line:#eee2d3;--coral:#ff8b72;--coral-2:#f97862;--peach:#fff0e7;--lav:#8973d0;--lav-soft:#f1edfb;--sage:#95ad59;--sage-soft:#f1f6e8;--gold:#f2b64a;--gold-soft:#fff6df;--aqua:#68aaa0;--shadow:0 12px 35px rgba(109,72,45,.08),0 2px 8px rgba(109,72,45,.04);--radius:24px;--font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--display:"Kaiti SC","STKaiti","PingFang SC",sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#f4eee6;color:var(--ink);font-family:var(--font);font-size:15px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;-webkit-font-smoothing:antialiased}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid rgba(255,139,114,.28);outline-offset:2px}
@@ -469,7 +469,8 @@ canvas{height:132px}
 .desktop-nav .nav-item{padding-left:10px}
 }
 html[data-theme="mint"]{--bg:#f2fbf6;--paper:#fbfffc;--ink:#203a31;--muted:#5a7469;--line:#d7e9df;--coral:#2f8062;--coral-2:#246c50;--peach:#e3f5ec;--lav:#427e6a;--lav-soft:#e6f4ee;--sage:#6f9d68;--sage-soft:#ebf5e9;--gold:#b18232;--gold-soft:#fff7df;--aqua:#3d8b7c;--shadow:0 12px 35px rgba(46,94,75,.09),0 2px 8px rgba(46,94,75,.05)}
-html[data-theme="mint"] body{background:#dfece4}
+html[data-theme="mint"] body{background:var(--bg)}
+@media(min-width:1024px){html[data-theme="mint"] body{background:#dfece4}}
 html[data-theme="mint"] body,html[data-theme="mint"] .app-shell{transition:background-color .25s ease,color .25s ease}
 html[data-theme="mint"] .app-shell{background:var(--bg);box-shadow:0 24px 80px rgba(37,77,61,.14)}
 html[data-theme="mint"] .app-shell:before{background-image:radial-gradient(rgba(57,112,88,.12) .55px,transparent .7px)}
@@ -549,14 +550,14 @@ button:disabled{cursor:not-allowed;opacity:.52}
 .mobile-menu-drawer{display:none}
 @media(max-width:1023px){
 body{overflow:auto!important}
-.life-branch-workspace{--mobile-side-width:80px;display:block!important;width:min(720px,100%)!important;max-width:720px!important;min-height:100dvh!important;border-radius:0!important}
+.life-branch-workspace{--mobile-side-width:80px;display:block!important;width:100%!important;max-width:none!important;min-height:100dvh!important;border-radius:0!important}
 .life-branch-workspace .desktop-sidebar,.life-branch-workspace .desktop-rail{display:none!important}
 .life-branch-workspace .view{width:auto;min-height:100dvh;margin-left:var(--mobile-side-width);padding:18px 13px 30px;transition:margin-left .24s ease}
 .life-branch-workspace.mobile-nav-collapsed .view{margin-left:0}
 .life-branch-workspace .bottom-nav{display:none!important}
 .top-menu-button{display:grid;place-items:center;flex:0 0 auto;width:38px;height:38px;border:1px solid var(--line);border-radius:13px;background:#fffefa;color:var(--coral);font-size:20px}
 .top-menu-button i{font-size:20px}
-.mobile-menu-drawer{position:fixed;z-index:95;top:0;bottom:0;left:max(0px,calc((100vw - 720px)/2));width:var(--mobile-side-width);display:block;visibility:visible;pointer-events:auto;transform:none;transition:transform .24s ease,visibility .24s}
+.mobile-menu-drawer{position:fixed;z-index:95;top:0;bottom:0;left:0;width:var(--mobile-side-width);display:block;visibility:visible;pointer-events:auto;transform:none;transition:transform .24s ease,visibility .24s}
 .mobile-menu-drawer.collapsed{visibility:hidden;pointer-events:none;transform:translateX(calc(-1 * var(--mobile-side-width) - 16px))}
 .mobile-menu-panel{position:static;width:100%;height:100%;display:flex;overflow:visible;padding:calc(18px + env(safe-area-inset-top)) 6px calc(14px + env(safe-area-inset-bottom));border:0;border-right:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--paper) 94%,transparent);box-shadow:8px 0 28px rgba(62,44,31,.07);backdrop-filter:blur(18px);flex-direction:column}
 .mobile-menu-head{display:block;margin:0 0 16px;padding:0}
