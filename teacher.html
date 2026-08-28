@@ -1249,7 +1249,7 @@ function renderDashboard(){
   const open=openFollowUps(),todayTasks=state.tasks.filter(item=>item.date===today());
   $('#dashboardSubtitle').textContent=`${state.classProfile.name} · ${state.classProfile.term}`;
   $('#dashboardContent').innerHTML=`
-    <article class="teacher-hero card"><div><span class="eyebrow">CLASSROOM TODAY</span><h1>${esc(state.classProfile.teacher)}，今天先处理真正需要跟进的事</h1><p>记录和统计只保存在当前浏览器。</p><div class="welcome-actions"><button class="primary" data-editor="observation">${icon('notebook-pen')} 记录学生观察</button><button class="soft-button" data-editor="followup">${icon('plus')} 新增跟进</button></div></div><div class="hero-mark">${icon('library-big')}<b>${active.length}</b><span>名学生</span></div></article>
+    <article class="teacher-hero card"><div><span class="eyebrow">CLASSROOM TODAY</span><h1>${esc(state.classProfile.teacher)}，今天先处理真正需要跟进的事</h1><p>记录和统计只保存在当前浏览器。</p><div class="welcome-actions"><button class="primary" data-editor="observation">${icon('notebook-pen')} 记录学生信息</button><button class="soft-button" data-editor="followup">${icon('plus')} 新增跟进</button></div></div><div class="hero-mark">${icon('library-big')}<b>${active.length}</b><span>名学生</span></div></article>
     <div class="overview-grid-v2 workspace-section">${[
       ['calendar-check',`${present}/${active.length}`,'今日到校','#4f9b82'],['circle-question-mark',String(leave),'请假或缺勤','#d9953b'],['square-check-big',String(open.length),'待跟进','#7a68c6'],['circle-check',`${todayTasks.filter(item=>item.done).length}/${todayTasks.length}`,'今日待办','#5d8fc7'],
     ].map(item=>`<article class="metric-card card" style="--metric:${item[3]}">${icon(item[0])}<div><b>${item[1]}</b><small>${item[2]}</small></div></article>`).join('')}</div>
