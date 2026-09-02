@@ -1,0 +1,973 @@
+<!-- GENERATED FILE：请勿直接修改。源码位于 source/，运行 node source/build.mjs 重新生成。 -->
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+Selected Lucide icons may be derived from the Feather project and are also
+covered by the MIT License. Copyright (c) 2013-present Cole Bemis.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<!doctype html>
+<html lang="zh-CN" data-theme="indigo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e9ecfb">
+  <meta name="description" content="把阶段计划、科目任务、专注执行、背诵复习、错题、模考和周复盘连成可追踪的个人备考闭环。">
+  <link rel="icon" href="data:,">
+  <title>考研学习工作台</title>
+  <style>
+/* Lucide 图标通过同页 SVG Sprite 渲染；图标目录位于 source/icons/catalog.json。 */
+.app-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+  line-height: 1;
+  vertical-align: -0.125em;
+}
+.app-icon > svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 通用页面骨架：具体工作台的业务组件样式放在 workbench.css。 */
+:root{
+  --bg:#e9ecfb;--paper:#fdfdff;--cream:#f3f4ff;--ink:#202944;--muted:#626c88;--line:#ccd3ed;
+  --primary:#5147d8;--primary-strong:#382faa;--primary-soft:#dfe1ff;--primary-highlight:#665bdc;
+  --teal:#148f88;--teal-soft:#d8f1ed;--amber:#c88722;--amber-soft:#ffedc8;--rose:#c75572;--rose-soft:#ffe2e9;
+  --sage:#5f8f57;--sage-soft:#e2f0dc;--danger:#bd4653;--page-backdrop:#d4d9ee;
+  --sidebar-bg:linear-gradient(180deg,#f8f8ff 0%,#e6e9fb 100%);--rail-bg:linear-gradient(180deg,#e4e8fa 0%,#f3f4ff 100%);
+  --hero-bg:linear-gradient(135deg,#fdfdff 0%,#dfe1ff 55%,#d7f0ed 100%);--shadow:0 16px 42px rgba(48,48,122,.13),0 3px 10px rgba(48,48,122,.06);
+  --radius:22px;--font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;--display:"Kaiti SC","STKaiti","PingFang SC",sans-serif;
+}
+html[data-theme="sage"]{--bg:#e4f0e3;--paper:#fcfefb;--cream:#eff7ec;--ink:#1f3427;--muted:#5c7464;--line:#bfd6c2;--primary:#287a49;--primary-strong:#155a33;--primary-soft:#d5ecd9;--primary-highlight:#347f4f;--teal:#147e79;--teal-soft:#d5eeea;--amber:#b87917;--amber-soft:#f9e8bd;--rose:#b95768;--rose-soft:#f8dfe3;--sage:#4f8549;--sage-soft:#dcecd7;--danger:#aa4148;--page-backdrop:#cadfcd;--sidebar-bg:linear-gradient(180deg,#f6fbf4,#dcebd9);--rail-bg:linear-gradient(180deg,#d9ead8,#f0f7ed);--hero-bg:linear-gradient(135deg,#fbfef9,#d4ead8 55%,#cfe9e4);--shadow:0 16px 42px rgba(31,91,52,.13),0 3px 10px rgba(31,91,52,.06)}
+html[data-theme="warm"]{--bg:#f8e7db;--paper:#fffdf9;--cream:#fff1e7;--ink:#432b22;--muted:#806559;--line:#e3c4b3;--primary:#b9472d;--primary-strong:#8f321f;--primary-soft:#ffddce;--primary-highlight:#c55234;--teal:#397f6b;--teal-soft:#dcefe7;--amber:#c58213;--amber-soft:#ffebbd;--rose:#bd4f62;--rose-soft:#fbdde1;--sage:#6d8a4c;--sage-soft:#e7edd5;--danger:#b9433d;--page-backdrop:#e7cdbd;--sidebar-bg:linear-gradient(180deg,#fff9f3,#f3dccc);--rail-bg:linear-gradient(180deg,#f2dacb,#fff2e8);--hero-bg:linear-gradient(135deg,#fffdf9,#ffd9c8 55%,#f9e7b9);--shadow:0 16px 42px rgba(119,59,34,.14),0 3px 10px rgba(119,59,34,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px var(--font);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{color:inherit;font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 32%,transparent);outline-offset:2px}
+.app-shell{position:relative;width:100%;max-width:480px;min-height:100dvh;margin:auto;overflow:hidden;background:var(--bg);box-shadow:0 0 80px rgba(43,48,89,.14)}
+.view{position:relative;display:none;min-height:100dvh;padding:18px 18px calc(106px + env(safe-area-inset-bottom));animation:view-appear .22s ease}
+.view.active{display:block}
+@keyframes view-appear{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.desktop-sidebar,.desktop-rail{display:none}
+.card{border:1px solid var(--line);border-radius:var(--radius);background:color-mix(in srgb,var(--paper) 95%,transparent);box-shadow:var(--shadow)}
+.topbar{display:flex;align-items:center;min-height:56px;margin-bottom:16px;gap:10px}
+.brand{display:grid;min-width:0;margin-right:auto;gap:3px}
+.brand>span{overflow:hidden;font:700 25px/1.1 var(--display);text-overflow:ellipsis;white-space:nowrap}
+.brand>small{overflow:hidden;color:var(--muted);font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.top-menu-button,.icon-button,.modal-close{display:grid;width:36px;height:36px;flex:0 0 auto;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--muted)}
+.bottom-nav{position:fixed;z-index:30;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:space-around;width:min(100%,480px);min-height:68px;margin:auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:color-mix(in srgb,var(--paper) 92%,transparent);box-shadow:0 -8px 28px rgba(45,52,89,.1);backdrop-filter:blur(18px)}
+.bottom-nav .nav-item{display:grid;min-width:52px;padding:5px;border:0;background:none;color:var(--muted);place-items:center;gap:3px}
+.bottom-nav .nav-item i{font-size:20px}.bottom-nav .nav-item span{font-size:9px;font-weight:750}.bottom-nav .nav-item.active{color:var(--primary)}
+.bottom-nav .nav-plus{display:grid;width:44px;height:44px;place-items:center;border:0;border-radius:16px;background:linear-gradient(135deg,var(--primary-highlight),var(--primary));color:#fff;box-shadow:0 9px 22px color-mix(in srgb,var(--primary) 28%,transparent);font-size:22px}
+.mobile-menu-drawer{position:fixed;z-index:60;inset:0;background:rgba(23,27,45,.34);transition:opacity .14s}
+.mobile-menu-drawer.collapsed{visibility:hidden;opacity:0;pointer-events:none}
+.mobile-menu-panel{display:flex;width:min(82vw,290px);height:100%;padding:24px 16px calc(20px + env(safe-area-inset-bottom));background:var(--sidebar-bg);box-shadow:18px 0 46px rgba(26,30,57,.2);flex-direction:column;transition:transform .14s}
+.mobile-menu-drawer.collapsed .mobile-menu-panel{transform:translateX(-102%)}
+.mobile-menu-head{display:flex;align-items:center;margin-bottom:18px;gap:10px}.mobile-menu-head strong{margin-right:auto;font:700 20px var(--display)}
+.mobile-menu-mark,.desktop-logo,.workspace-mark{display:grid;place-items:center;border-radius:14px}
+.mobile-menu-mark,.desktop-logo{width:42px;height:42px;background:linear-gradient(135deg,var(--primary-highlight),var(--primary));color:#fff;font-size:21px}
+.mobile-menu-list{display:grid;overflow:auto;gap:6px}
+.mobile-menu-list .nav-item,.desktop-nav .nav-item{display:grid;grid-template:repeat(2,auto)/30px 1fr;align-items:center;width:100%;padding:10px;border:0;border-radius:14px;background:none;color:var(--muted);text-align:left;gap:2px 8px}
+.mobile-menu-list .nav-item i,.desktop-nav .nav-item i{grid-row:1/3;font-size:20px}.mobile-menu-list .nav-item span,.desktop-nav .nav-item span{font-size:12px;font-weight:750}.mobile-menu-list .nav-item small,.desktop-nav .nav-item small{font-size:9px}
+.mobile-menu-list .nav-item.active,.desktop-nav .nav-item.active{background:var(--primary-soft);color:var(--primary-strong);box-shadow:inset 3px 0 var(--primary)}
+.mobile-menu-quick,.desktop-quick{margin-top:auto;padding:12px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--primary-highlight),var(--primary));color:#fff;font-weight:750}
+.mobile-menu-quick{display:flex;align-items:center;justify-content:center;gap:7px}
+
+html.mobile-navigation-open,html.mobile-navigation-open body{overflow:hidden!important}
+@media (max-width:1023px){
+  .app-shell[data-mobile-navigation="rail"]{--mobile-side-width:var(--mobile-nav-rail-wide-width,80px);max-width:none}
+  .app-shell[data-mobile-navigation="rail"] .view{width:auto;margin-left:var(--mobile-side-width);padding-bottom:30px;transition:margin-left .2s ease}
+  .app-shell[data-mobile-navigation="rail"].mobile-nav-collapsed .view{margin-left:0}
+  .app-shell[data-mobile-navigation="rail"] .bottom-nav{display:none!important}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-drawer{position:fixed;z-index:60;top:0;right:auto;bottom:0;left:0;width:var(--mobile-side-width);visibility:visible;opacity:1;pointer-events:auto;background:none;transform:none;transition:transform .2s ease,visibility .2s}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-drawer.collapsed{visibility:hidden;opacity:1;pointer-events:none;transform:translateX(calc(-1 * var(--mobile-side-width) - 16px))}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-panel{width:100%;height:100%;padding:calc(18px + env(safe-area-inset-top)) 6px calc(14px + env(safe-area-inset-bottom));border-right:1px solid var(--line);background:color-mix(in srgb,var(--paper) 94%,transparent);box-shadow:8px 0 28px rgba(31,36,70,.08);backdrop-filter:blur(18px);transform:none!important;transition:none}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-head{display:block;margin:0 0 14px;padding:8px 2px 12px;text-align:center}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-head .mobile-menu-mark{margin:0 auto 7px}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-head strong{display:block;margin:0;font:750 10px/1.25 var(--font)}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-head [data-menu-toggle]{display:none}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-list{min-height:0;overflow:auto;scrollbar-width:none;gap:7px;align-content:start;flex:1}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-list::-webkit-scrollbar{display:none}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-list .nav-item{position:relative;display:flex;min-height:62px;padding:4px 2px;text-align:center;gap:4px;align-items:center;justify-content:center;flex-direction:column}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-list .nav-item .mobile-nav-icon{display:grid;width:42px;height:40px;place-items:center;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-list .nav-item i{grid-row:auto;font-size:20px}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-list .nav-item>span:last-child{font-size:10px;font-weight:750;line-height:1.1}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-list .nav-item small{display:none}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-list .nav-item.active{background:none;box-shadow:none}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-list .nav-item.active:before{position:absolute;left:-6px;width:4px;height:24px;border-radius:0 99px 99px 0;background:var(--primary);content:""}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-list .nav-item.active .mobile-nav-icon{border-color:var(--primary);background:var(--primary-soft)}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-quick{min-height:56px;padding:7px 3px;gap:4px;flex-direction:column;font-size:9px}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-quick i{font-size:19px}
+}
+@media (max-width:600px){
+  .app-shell[data-mobile-navigation="rail"]{--mobile-side-width:var(--mobile-nav-rail-width,64px)}
+  .app-shell[data-mobile-navigation="rail"] .view{padding-right:10px;padding-left:10px}
+  .app-shell[data-mobile-navigation="rail"] .mobile-menu-panel{padding-right:4px;padding-left:4px}
+}
+
+@media (min-width:1024px){
+  body{padding:16px;overflow:hidden;background:var(--page-backdrop)}
+  .app-shell{display:grid;grid-template-columns:238px minmax(0,1fr);width:100%;max-width:1600px;height:calc(100dvh - 32px);min-height:650px;overflow:hidden;border-radius:28px;box-shadow:0 24px 80px rgba(36,41,75,.18)}
+  .view{grid-row:1;grid-column:2;height:100%;min-height:0;padding:28px 32px 40px;overflow:auto;scrollbar-gutter:stable}
+  .view::-webkit-scrollbar,.desktop-rail::-webkit-scrollbar{width:7px}.view::-webkit-scrollbar-thumb,.desktop-rail::-webkit-scrollbar-thumb{border-radius:999px;background:var(--line)}
+  .desktop-sidebar{display:flex;grid-row:1;grid-column:1;min-width:0;padding:26px 18px 20px;border-right:1px solid var(--line);background:var(--sidebar-bg);flex-direction:column}
+  .desktop-brand{display:flex;align-items:center;padding:0 6px 24px;gap:11px}.desktop-brand strong{display:block;font:700 18px var(--display)}.desktop-brand small{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+  .desktop-nav{display:grid;overflow:auto;gap:5px}.desktop-quick{margin:12px 4px 8px}
+  .desktop-user{display:flex;align-items:center;padding:12px 6px 0;border-top:1px solid var(--line);gap:9px}.workspace-mark{width:36px;height:36px;background:var(--teal-soft);color:var(--teal)}.desktop-user b{display:block;font-size:11px}.desktop-user small{display:block;margin-top:2px;color:var(--muted);font-size:9px}
+  .bottom-nav,.mobile-menu-drawer,.top-menu-button{display:none!important}
+}
+@media (min-width:1280px){
+  .app-shell{grid-template-columns:238px minmax(0,1fr) 278px}
+  .desktop-rail{display:block;grid-row:1;grid-column:3;height:100%;padding:28px 20px;overflow:auto;border-left:1px solid var(--line);background:var(--rail-bg)}
+}
+
+.primary,.soft-button,.text-button,.danger-button,.modal-save{border:0;border-radius:12px;padding:10px 13px;font-size:11px;font-weight:750}
+.primary,.modal-save{background:linear-gradient(135deg,var(--primary-highlight),var(--primary));color:#fff;box-shadow:0 8px 18px color-mix(in srgb,var(--primary) 23%,transparent)}
+.primary.compact{white-space:nowrap}.soft-button{border:1px solid var(--line);background:var(--paper)}.text-button{padding:6px;background:transparent;color:var(--primary)}.danger-button{border:1px solid color-mix(in srgb,var(--danger) 25%,var(--line));background:var(--rose-soft);color:var(--danger)}
+.button-row,.record-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.date-pill,.privacy-pill{display:flex;align-items:center;flex:0 0 auto;padding:8px 10px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--muted);font-size:9px;gap:5px;white-space:nowrap}
+.eyebrow{display:block;margin-bottom:5px;color:var(--primary);font-size:9px;font-weight:850;letter-spacing:.13em}
+.welcome-card{position:relative;min-height:188px;padding:25px;overflow:hidden;background:var(--hero-bg)}
+.welcome-card>div:first-child{position:relative;z-index:2;max-width:74%}.welcome-card h1,.module-lead h1{margin:0 0 8px;font:700 30px/1.12 var(--display)}.welcome-card p,.module-lead p{margin:0;color:var(--muted);font-size:11px;line-height:1.65}.welcome-card .button-row{margin-top:18px}
+.hero-mark{position:absolute;right:-22px;bottom:-26px;display:grid;width:150px;height:150px;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--primary) 13%,transparent);color:var(--primary);font-size:70px;transform:rotate(8deg)}
+.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);margin-top:12px;gap:10px}.metric-card{display:grid;grid-template-columns:40px 1fr;align-items:center;min-height:78px;padding:13px;border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:0 8px 26px rgba(49,58,100,.05);gap:9px}.metric-card>i{display:grid;width:40px;height:40px;place-items:center;border-radius:13px;background:color-mix(in srgb,var(--metric) 13%,white);color:var(--metric);font-size:20px}.metric-card b{display:block;font:700 19px var(--display)}.metric-card small{display:block;margin-top:4px;color:var(--muted);font-size:9px}
+.dashboard-grid{display:grid;margin-top:12px;gap:12px}.content-card{padding:17px}.card-head,.record-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.card-head{margin-bottom:10px}.card-head h2,.record-head h2{margin:0;font-size:15px}
+.compact-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;padding:10px 0;border-top:1px solid var(--line);gap:9px}.compact-row:first-child{border-top:0}.compact-row b,.compact-row small{display:block}.compact-row b{font-size:10px}.compact-row small{margin-top:3px;color:var(--muted);font-size:8px}.record-symbol{display:grid;width:34px;height:34px;place-items:center;border-radius:11px;background:var(--primary-soft);color:var(--primary)}
+.status-badge{display:inline-flex;padding:4px 7px;border-radius:999px;background:var(--primary-soft);color:var(--primary-strong);font-size:8px;font-weight:750;white-space:nowrap}.status-badge.done{background:var(--sage-soft);color:var(--sage)}.status-badge.paused{background:var(--amber-soft);color:var(--amber)}
+.next-list{margin:4px 0 0;padding-left:22px;color:var(--muted);font-size:10px;line-height:2.2}.next-list li::marker{color:var(--primary);font-weight:800}
+.module-lead{display:flex;align-items:center;justify-content:space-between;min-height:145px;padding:22px;background:var(--hero-bg);gap:18px}.module-lead>div:first-child{max-width:70%}.lead-stat{display:grid;min-width:94px;min-height:94px;place-items:center;border-radius:24px;background:rgba(255,255,255,.72);text-align:center}.lead-stat b{display:block;font:700 30px var(--display)}.lead-stat small{display:block;color:var(--muted);font-size:9px}
+.record-grid{display:grid;margin-top:12px;gap:11px}.record-card{padding:17px}.record-card p{margin:12px 0;color:var(--muted);font-size:10px;line-height:1.65}.record-card>small{color:var(--muted);font-size:8px}.record-actions{justify-content:flex-end}.icon-button.danger{color:var(--danger)}
+.settings-grid{display:grid;gap:12px}.settings-card{padding:18px}.settings-card h2{display:flex;align-items:center;margin:0 0 13px;font-size:15px;gap:7px}.settings-card p{color:var(--muted);font-size:10px;line-height:1.65}.settings-card label,.v2-form label{display:grid;margin-top:10px;color:var(--muted);font-size:9px;font-weight:700;gap:5px}.settings-card input,.v2-form input,.v2-form select,.v2-form textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff}.v2-form textarea{min-height:96px;resize:vertical}.form-grid{display:grid;gap:10px}.theme-choices{display:flex;gap:10px}.theme-choices button{width:38px;height:38px;border:3px solid #fff;border-radius:50%;background:var(--chip);box-shadow:0 0 0 1px var(--line)}.theme-choices button.active{box-shadow:0 0 0 3px var(--primary)}
+.navigation-mode-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:13px;gap:9px}.navigation-mode-choice{min-height:92px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--cream);color:var(--ink);text-align:left}.navigation-mode-choice b,.navigation-mode-choice small{display:block}.navigation-mode-choice b{font-size:11px}.navigation-mode-choice small{margin-top:6px;color:var(--muted);font-size:8px;line-height:1.55}.navigation-mode-choice.active{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 1px var(--primary)}.navigation-mode-choice.active b{color:var(--primary-strong)}
+.empty-state{display:grid;min-height:130px;padding:22px;place-items:center;color:var(--muted);text-align:center}.empty-state>i{font-size:28px}.empty-state p{margin:5px 0;font-size:10px}
+.rail-title{margin-bottom:12px}.rail-title h2{margin:0;font:700 19px var(--display)}.rail-title span{display:block;margin-top:4px;color:var(--muted);font-size:9px}.rail-card{margin-top:10px;padding:16px}.rail-card h3{margin:0;font-size:13px}.rail-card p{margin:8px 0 0;color:var(--muted);font-size:9px;line-height:1.6}
+.v2-modal{position:fixed;z-index:100;inset:0;display:none;align-items:flex-end;justify-content:center;padding:16px;background:rgba(23,27,45,.46);backdrop-filter:blur(7px)}.v2-modal.open{display:flex}.v2-sheet{width:min(100%,620px);max-height:88dvh;padding:8px 20px 20px;overflow:auto;border-radius:25px 25px 18px 18px;background:var(--paper);box-shadow:0 28px 80px rgba(19,23,46,.3)}.v2-sheet.narrow{max-width:430px}.sheet-handle{display:block;width:44px;height:4px;margin:2px auto 14px;border-radius:999px;background:var(--line)}.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}.sheet-head h2{margin:0;font:700 24px var(--display)}.modal-save{width:100%;margin-top:15px;padding:13px}.quick-menu{display:grid;gap:9px}.quick-menu button{display:grid;grid-template-columns:42px 1fr;align-items:center;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--cream);text-align:left;gap:2px 10px}.quick-menu button>i{grid-row:1/3;display:grid;width:42px;height:42px;place-items:center;border-radius:13px;background:var(--primary-soft);color:var(--primary);font-size:21px}.quick-menu b,.quick-menu small{display:block}.quick-menu small{color:var(--muted);font-size:9px}
+.toast-live{position:fixed;z-index:120;bottom:90px;left:50%;max-width:min(88vw,420px);padding:10px 15px;border-radius:999px;background:var(--ink);color:#fff;font-size:10px;opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:.2s}.toast-live.show{opacity:1;transform:translate(-50%,0)}
+code{padding:2px 5px;border-radius:5px;background:var(--cream);font-size:9px;overflow-wrap:anywhere}
+@media (min-width:680px) and (max-width:1023px){.app-shell{max-width:780px}.view{padding:24px 28px 110px}.metric-grid{grid-template-columns:repeat(4,1fr)}.dashboard-grid,.settings-grid,.record-grid{grid-template-columns:repeat(2,1fr)}.bottom-nav{width:min(100%,780px)}}
+@media (min-width:1024px){.metric-grid{grid-template-columns:repeat(4,1fr)}.dashboard-grid{grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr)}.record-grid,.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v2-modal{align-items:center}.v2-sheet{border-radius:24px}.toast-live{bottom:36px}}
+@media (max-width:520px){.privacy-pill{display:none}.welcome-card>div:first-child{max-width:88%}.welcome-card h1,.module-lead h1{font-size:25px}.hero-mark{opacity:.35}.module-lead{align-items:flex-start;flex-direction:column}.module-lead>div:first-child{max-width:100%}.lead-stat{display:flex;width:100%;min-height:auto;justify-content:space-between;padding:12px 15px}.lead-stat b{font-size:22px}.record-head{align-items:flex-start;flex-direction:column}.record-actions{width:100%;justify-content:flex-start}}
+
+/* 第 06 讲：考研学习工作台业务组件 */
+.study-hero{min-height:204px}.study-hero .hero-mark{font-size:76px}.study-hero .button-row{position:relative;z-index:3}
+.dashboard-span{grid-column:1/-1}.feedback-grid{display:grid;gap:10px}.feedback-block{padding:13px;border-radius:15px;background:var(--cream)}.feedback-block b{display:block;font-size:13px}.feedback-block p{margin:7px 0 0;color:var(--muted);font-size:10px;line-height:1.65}
+.task-row{grid-template-columns:38px minmax(0,1fr) auto}.task-check{display:grid;width:34px;height:34px;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--muted)}.task-check.done{border-color:color-mix(in srgb,var(--sage) 35%,var(--line));background:var(--sage-soft);color:var(--sage)}.task-row .progress-track{margin-top:6px}.progress-copy{color:var(--muted);font-size:8px;white-space:nowrap}.compact-action{padding:7px 9px;font-size:9px}.danger-symbol{background:var(--rose-soft);color:var(--danger)}
+.progress-track{height:6px;overflow:hidden;border-radius:999px;background:color-mix(in srgb,var(--line) 68%,transparent)}.progress-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--primary),var(--teal));transition:width .25s ease}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:24px 2px 10px;gap:12px}.section-head h2{margin:0;font:700 20px var(--display)}
+.plan-notice{display:flex;align-items:flex-start;margin-top:14px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--teal) 28%,var(--line));border-radius:13px;background:var(--teal-soft);color:var(--teal);font-size:9px;line-height:1.55;gap:7px}.plan-grid,.subject-grid{display:grid;gap:11px}.plan-card,.subject-card{padding:17px}.plan-card.current{border-color:color-mix(in srgb,var(--primary) 48%,var(--line));box-shadow:inset 4px 0 var(--primary),var(--shadow)}.plan-card>p{color:var(--muted);font-size:10px;line-height:1.7}.plan-week{display:grid;padding:11px;border-radius:13px;background:var(--cream);gap:5px}.plan-week b{font-size:9px}.plan-week span{color:var(--muted);font-size:9px;line-height:1.55}.subject-card .record-head>div:first-child{display:flex;align-items:center;gap:10px}.subject-card h2{margin:0;font-size:13px}.subject-card small{display:block;margin-top:4px;color:var(--muted);font-size:8px;line-height:1.5}.subject-mark{display:grid;width:40px;height:40px;flex:0 0 auto;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--primary-soft),var(--teal-soft));color:var(--primary);font:700 16px var(--display)}.mini-metrics{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid var(--line)}.mini-metrics span{display:grid;padding:10px 4px 0;color:var(--muted);font-size:8px;text-align:center;gap:3px}.mini-metrics b{color:var(--ink);font-size:15px}
+.filter-bar{display:flex;align-items:end;margin-top:12px;padding:12px 14px;gap:10px}.filter-bar label{display:grid;min-width:140px;color:var(--muted);font-size:8px;font-weight:750;gap:5px}.filter-bar select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.filter-bar>span{margin-left:auto;color:var(--muted);font-size:8px;line-height:1.5;text-align:right}
+.task-card .task-meta,.review-date{display:flex;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:8px;gap:8px 14px}.task-meta span,.review-date span{display:inline-flex;align-items:center;gap:5px}.task-meta .overdue{color:var(--danger)}.task-progress-copy{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}.task-progress-copy b{font-size:11px}.task-progress-copy span{color:var(--primary);font-size:9px;font-weight:800}.task-card>p,.record-card>p{color:var(--muted);font-size:9px;line-height:1.65}.task-card .button-row{margin-top:12px}
+.chart-card,.summary-card{margin-top:12px;padding:17px}.chart-card .card-head>span{color:var(--muted);font-size:8px}.day-bars,.score-bars{display:flex;align-items:end;justify-content:space-around;height:128px;padding-top:8px;gap:7px}.day-bar,.score-bar{display:grid;height:100%;min-width:28px;place-items:end center;grid-template-rows:18px 1fr 22px}.day-bar b,.score-bar b{color:var(--primary);font-size:8px}.day-bar i,.score-bar i{display:block;width:12px;min-height:4px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--primary-highlight),var(--teal))}.day-bar small,.score-bar small{align-self:end;color:var(--muted);font-size:8px;text-align:center;line-height:1.25}
+.record-details{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;gap:8px}.record-field{padding:10px;border-radius:12px;background:var(--cream)}.record-field b,.record-field small{display:block}.record-field b{font-size:11px}.record-field small{margin-top:4px;color:var(--muted);font-size:8px}
+.review-lanes{display:grid;margin-top:12px;gap:10px}.lane-card{padding:15px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}.lane-card.due{background:linear-gradient(135deg,var(--rose-soft),var(--paper))}.lane-card b{font-size:12px}.lane-card span{float:right;color:var(--primary);font-weight:800}.lane-card p{margin:7px 0 0;color:var(--muted);font-size:9px;line-height:1.55}.due-card{border-color:color-mix(in srgb,var(--rose) 32%,var(--line))}.status-badge.weak{background:var(--rose-soft);color:var(--danger)}.status-badge.medium,.status-badge.reviewing{background:var(--amber-soft);color:var(--amber)}.status-badge.strong,.status-badge.resolved,.status-badge.active{background:var(--sage-soft);color:var(--sage)}.status-badge.upcoming{background:var(--teal-soft);color:var(--teal)}.review-result{padding:11px;border-radius:13px;background:var(--cream)}.review-result b{font-size:9px}.review-result p{margin:5px 0 0;color:var(--muted);font-size:9px;line-height:1.6}.review-card>.soft-button{margin-top:11px}
+.mistake-columns,.review-grid{display:grid;margin:13px 0;gap:9px}.mistake-columns>div,.review-grid>div{padding:12px;border-radius:14px;background:var(--cream)}.mistake-columns b,.review-grid b{font-size:9px}.mistake-columns p,.review-grid p{margin:5px 0 0;color:var(--muted);font-size:9px;line-height:1.6}.mistake-card .button-row{margin-top:11px}.linked-count{align-self:center;color:var(--muted);font-size:8px}
+.mock-score{display:flex;align-items:baseline;margin:12px 0;gap:4px}.mock-score b{font:700 34px var(--display);color:var(--primary)}.mock-score span{font-size:14px}.mock-score small{margin-left:auto;color:var(--muted);font-size:9px}.score-bar i{width:18px;background:linear-gradient(180deg,var(--amber),var(--primary))}
+.summary-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.summary-metrics span{display:grid;padding:11px;border-radius:13px;background:var(--cream);color:var(--muted);font-size:8px;text-align:center;gap:3px}.summary-metrics b{color:var(--ink);font-size:16px}.subject-time-list{display:grid;margin-top:14px;gap:9px}.subject-time-list>div{display:grid;grid-template-columns:62px minmax(0,1fr) 46px;align-items:center;gap:8px}.subject-time-list b,.subject-time-list span{font-size:8px}.subject-time-list span{color:var(--muted);text-align:right}.weekly-card .review-grid{grid-template-columns:repeat(2,1fr)}.generated-link{display:flex;align-items:center;padding:10px;border-radius:12px;background:var(--teal-soft);color:var(--teal);font-size:9px;gap:5px}.generated-link .text-button{color:inherit}
+.settings-card textarea,.settings-card select{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff;resize:vertical}.settings-card textarea{min-height:82px}.settings-subjects{display:flex;flex-wrap:wrap;gap:8px}.boundary-card{grid-column:1/-1;background:linear-gradient(135deg,var(--teal-soft),var(--paper))}
+.check-row{display:flex!important;align-items:flex-start!important;grid-template-columns:none!important;gap:8px!important}.check-row input{width:auto!important;margin:2px 0 0}.check-row span{color:var(--ink);font-size:9px;line-height:1.5}.field-help{display:block;color:var(--muted);font-size:8px!important;font-weight:500;line-height:1.5}.generated-task-fields{margin-top:14px;padding:13px;border:1px dashed var(--line);border-radius:14px;background:var(--cream)}.linked-note{padding:11px;border-radius:12px;background:var(--teal-soft);color:var(--teal);font-size:9px}.editor-footer{display:grid;grid-template-columns:auto minmax(150px,1fr);align-items:center;margin-top:15px;gap:10px}.editor-footer .modal-save{margin:0}.editor-footer .danger-button[hidden]{display:none}.editor-footer .danger-button[hidden]+.modal-save{grid-column:1/-1}
+.rail-card .status-badge{margin-top:8px}
+@media (min-width:680px){.feedback-grid,.plan-grid,.subject-grid,.review-lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.mistake-columns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.plan-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.record-grid .weekly-card{grid-column:1/-1}.review-lanes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:679px){.filter-bar{align-items:stretch;flex-direction:column}.filter-bar label{min-width:0}.filter-bar>span{margin-left:0;text-align:left}.record-details{grid-template-columns:repeat(2,1fr)}.summary-metrics{grid-template-columns:repeat(2,1fr)}.weekly-card .review-grid{grid-template-columns:1fr}.task-row{grid-template-columns:38px minmax(0,1fr)}.task-row>.progress-copy{grid-column:2}.mock-score small{display:block;margin-left:8px}.editor-footer{grid-template-columns:1fr}.editor-footer .modal-save{grid-column:1}.editor-footer .danger-button[hidden]+.modal-save{grid-column:1}}
+  </style>
+</head>
+<body>
+  <main class="app-shell workbench-workspace" id="app">
+    <aside class="desktop-sidebar" aria-label="工作台主导航">
+  <div class="desktop-brand"><span class="desktop-logo"><i class="app-icon" data-icon="graduation-cap" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-graduation-cap"></use></svg></i></span><div><strong>考研工作台</strong><small>阶段清楚 · 今日可做 · 每周能调整</small></div></div>
+  <nav class="desktop-nav" id="desktopNav" aria-label="工作台菜单"></nav>
+  <button class="desktop-quick" id="globalQuickButton"><i class="app-icon" data-icon="circle-plus" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-circle-plus"></use></svg></i> 新增任务</button>
+  <div class="desktop-user"><div class="workspace-mark" aria-hidden="true"><i class="app-icon" data-icon="sparkles" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-sparkles"></use></svg></i></div><div><b id="sidebarName"></b><small id="sidebarContext"></small></div></div>
+</aside>
+
+<section class="view" data-view="dashboard" aria-labelledby="dashboardTitle">
+  <header class="topbar"><div class="brand"><span id="dashboardTitle">工作台首页</span><small id="dashboardSubtitle"></small></div><span class="date-pill"><i class="app-icon" data-icon="calendar-days" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-calendar-days"></use></svg></i><span data-live-date></span></span></header>
+  <article class="welcome-card card study-hero"><div><span class="eyebrow">TODAY / CURRENT STAGE</span><h1 id="welcomeTitle"></h1><p id="welcomeCopy"></p><div class="button-row"><button class="primary" data-editor="task">新增今日任务 <i class="app-icon" data-icon="arrow-right" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-arrow-right"></use></svg></i></button><button class="soft-button" data-view-target="reviews">查看到期复习</button></div></div><div class="hero-mark" aria-hidden="true"><i class="app-icon" data-icon="book-open" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-book-open"></use></svg></i></div></article>
+  <div class="metric-grid" id="dashboardMetrics"></div>
+  <div class="dashboard-grid"><article class="card content-card"><div class="card-head"><div><span class="eyebrow">TODAY TASKS</span><h2>今天先做什么</h2></div><button class="text-button" data-view-target="tasks">全部任务</button></div><div id="dashboardTasks"></div></article><article class="card content-card"><div class="card-head"><div><span class="eyebrow">DUE REVIEW</span><h2>到期复习</h2></div><button class="text-button" data-view-target="reviews">复习队列</button></div><div id="dashboardReviews"></div></article><article class="card content-card dashboard-span"><div class="card-head"><div><span class="eyebrow">FEEDBACK</span><h2>最近模考与下周动作</h2></div><button class="text-button" data-view-target="weekly">去复盘</button></div><div id="dashboardFeedback"></div></article></div>
+</section>
+
+<section class="view" data-view="plans" aria-labelledby="plansTitle">
+  <header class="topbar"><div class="brand"><span id="plansTitle">阶段计划</span><small>院校、科目和日期都由你依据官方信息维护</small></div><button class="primary compact" data-editor="stage"><i class="app-icon" data-icon="plus" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-plus"></use></svg></i> 新增阶段</button></header>
+  <div class="module-lead card" id="planLead"></div>
+  <div class="section-head"><div><span class="eyebrow">STUDY STAGES</span><h2>备考阶段</h2></div></div><div class="plan-grid" id="stageGrid"></div>
+  <div class="section-head"><div><span class="eyebrow">SUBJECTS</span><h2>考试科目</h2></div><button class="soft-button" data-editor="subject">新增科目</button></div><div class="subject-grid" id="subjectGrid"></div>
+</section>
+
+<section class="view" data-view="tasks" aria-labelledby="tasksTitle">
+  <header class="topbar"><div class="brand"><span id="tasksTitle">科目任务</span><small>每个任务都有科目、目标量、截止日期和实际完成量</small></div><button class="primary compact" data-editor="task"><i class="app-icon" data-icon="plus" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-plus"></use></svg></i> 新增任务</button></header>
+  <div class="metric-grid" id="taskMetrics"></div><div class="filter-bar card" id="taskFilters"></div><div class="record-grid" id="taskGrid"></div>
+</section>
+
+<section class="view" data-view="focus" aria-labelledby="focusTitle">
+  <header class="topbar"><div class="brand"><span id="focusTitle">专注记录</span><small>计时必须关联具体任务，时长只代表投入证据</small></div><button class="primary compact" data-editor="focus"><i class="app-icon" data-icon="plus" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-plus"></use></svg></i> 记录专注</button></header>
+  <div class="module-lead card" id="focusLead"></div><article class="card chart-card"><div class="card-head"><div><span class="eyebrow">THIS WEEK</span><h2>近 7 日专注时长</h2></div><span id="focusWeekRange"></span></div><div class="day-bars" id="focusWeekBars"></div></article><div class="record-grid" id="focusList"></div>
+</section>
+
+<section class="view" data-view="reviews" aria-labelledby="reviewsTitle">
+  <header class="topbar"><div class="brand"><span id="reviewsTitle">背诵复习</span><small>记录真实自测结果，再决定下次什么时候复习</small></div><button class="primary compact" data-editor="review"><i class="app-icon" data-icon="plus" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-plus"></use></svg></i> 新增知识点</button></header>
+  <div class="metric-grid" id="reviewMetrics"></div><div class="review-lanes" id="reviewLanes"></div><div class="record-grid" id="reviewGrid"></div>
+</section>
+
+<section class="view" data-view="mistakes" aria-labelledby="mistakesTitle">
+  <header class="topbar"><div class="brand"><span id="mistakesTitle">错题薄弱点</span><small>错因、正确思路和再次作答缺一不可</small></div><button class="primary compact" data-editor="mistake"><i class="app-icon" data-icon="plus" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-plus"></use></svg></i> 记录错题</button></header>
+  <div class="metric-grid" id="mistakeMetrics"></div><div class="filter-bar card" id="mistakeFilters"></div><div class="record-grid" id="mistakeGrid"></div>
+</section>
+
+<section class="view" data-view="mocks" aria-labelledby="mocksTitle">
+  <header class="topbar"><div class="brand"><span id="mocksTitle">模考分析</span><small>同时记录分数、用时、薄弱点和后续错题</small></div><button class="primary compact" data-editor="mock"><i class="app-icon" data-icon="plus" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-plus"></use></svg></i> 录入模考</button></header>
+  <div class="module-lead card" id="mockLead"></div><article class="card chart-card"><div class="card-head"><div><span class="eyebrow">SCORE TREND</span><h2>最近模考得分率</h2></div></div><div class="score-bars" id="mockTrend"></div></article><div class="record-grid" id="mockGrid"></div>
+</section>
+
+<section class="view" data-view="weekly" aria-labelledby="weeklyTitle">
+  <header class="topbar"><div class="brand"><span id="weeklyTitle">周复盘</span><small>比较计划与实际，让本周数据改变下周行动</small></div><button class="primary compact" data-editor="weekly"><i class="app-icon" data-icon="plus" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-plus"></use></svg></i> 完成本周复盘</button></header>
+  <div class="module-lead card" id="weeklyLead"></div><article class="card summary-card" id="weeklyAutoSummary"></article><div class="record-grid" id="weeklyGrid"></div>
+</section>
+
+<section class="view" data-view="settings" aria-labelledby="settingsTitle">
+  <header class="topbar"><div class="brand"><span id="settingsTitle">数据设置</span><small>基础资料、本机保存与 JSON 备份</small></div><span class="privacy-pill"><i class="app-icon" data-icon="shield-check" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-shield-check"></use></svg></i> 仅保存在本机</span></header>
+  <div class="settings-grid" id="settingsGrid"></div><input id="importInput" type="file" accept="application/json" hidden>
+</section>
+
+<aside class="desktop-rail" id="desktopRail" aria-label="辅助信息"></aside>
+<nav class="bottom-nav" id="bottomNav" aria-label="移动端主导航"></nav>
+
+<aside class="mobile-menu-drawer" id="mobileMenuDrawer" aria-label="移动端工作台菜单">
+  <div class="mobile-menu-panel">
+    <div class="mobile-menu-head"><span class="mobile-menu-mark"><i class="app-icon" data-icon="graduation-cap" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-graduation-cap"></use></svg></i></span><strong>考研工作台</strong><button class="icon-button" type="button" data-menu-toggle aria-label="关闭菜单"><i class="app-icon" data-icon="x" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-x"></use></svg></i></button></div>
+    <nav class="mobile-menu-list" id="mobileNav" aria-label="工作台菜单"></nav>
+    <button class="mobile-menu-quick" type="button" data-menu-quick><i class="app-icon" data-icon="circle-plus" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-circle-plus"></use></svg></i><span>新增任务</span></button>
+  </div>
+</aside>
+  </main>
+  <div class="v2-modal" id="editorModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+  <div class="v2-sheet"><span class="sheet-handle"></span><div class="sheet-head"><div><span class="eyebrow" id="editorKicker">STUDY RECORD</span><h2 id="editorTitle">新增记录</h2></div><button class="modal-close" type="button" data-close-modal="editorModal" aria-label="关闭"><i class="app-icon" data-icon="x" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-x"></use></svg></i></button></div><form class="v2-form" id="editorForm"><div id="editorBody"></div><div class="editor-footer"><button class="danger-button" id="editorDelete" type="button">删除记录</button><button class="modal-save" type="submit">保存</button></div></form></div>
+</div>
+
+<div class="v2-modal" id="quickModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
+  <div class="v2-sheet narrow"><span class="sheet-handle"></span><div class="sheet-head"><div><span class="eyebrow">QUICK ACTION</span><h2 id="quickTitle">快速记录</h2></div><button class="modal-close" type="button" data-close-modal="quickModal" aria-label="关闭"><i class="app-icon" data-icon="x" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-x"></use></svg></i></button></div><div class="quick-menu"><button type="button" data-editor="task"><i class="app-icon" data-icon="square-check-big" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-square-check-big"></use></svg></i><b>新增科目任务</b><small>把阶段目标拆成今天可做的动作</small></button><button type="button" data-editor="focus"><i class="app-icon" data-icon="timer" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-timer"></use></svg></i><b>记录专注</b><small>关联任务、时长与真实完成量</small></button><button type="button" data-editor="review"><i class="app-icon" data-icon="book-open-text" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-book-open-text"></use></svg></i><b>加入背诵复习</b><small>保存掌握度和下次复习日期</small></button><button type="button" data-editor="mistake"><i class="app-icon" data-icon="notebook-pen" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-notebook-pen"></use></svg></i><b>记录错题</b><small>保留错因、正确思路与复测日期</small></button><button type="button" data-editor="mock"><i class="app-icon" data-icon="target" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-target"></use></svg></i><b>录入模考</b><small>同时记录分数、用时和薄弱点</small></button></div></div>
+</div>
+
+<div class="toast-live" id="toastLive" role="status" aria-live="polite"></div>
+  <script>
+(()=>{
+'use strict';
+
+const WORKBENCH_CONFIG=Object.freeze({"name":"考研学习工作台","shortName":"考研工作台","description":"把阶段计划、科目任务、专注执行、背诵复习、错题、模考和周复盘连成可追踪的个人备考闭环。","tagline":"阶段清楚 · 今日可做 · 每周能调整","storageKey":"graduateStudyWorkbench:v1","exportPrefix":"graduate-study-workbench","defaultView":"dashboard","brandIcon":"graduation-cap","quickLabel":"新增任务","mobileNavigation":{"mode":"drawer","defaultCollapsed":true,"railWidth":64,"railWideWidth":80}});
+const FEATURE_REGISTRY=Object.freeze([{"id":"dashboard","label":"工作台首页","shortLabel":"首页","description":"今日任务、到期复习与下一步","icon":"house","bottom":true},{"id":"plans","label":"阶段计划","shortLabel":"计划","description":"院校、科目与阶段目标","icon":"calendar-range"},{"id":"tasks","label":"科目任务","shortLabel":"任务","description":"章节、资料与完成量","icon":"list-checks","bottom":true},{"id":"focus","label":"专注记录","shortLabel":"专注","description":"关联任务的真实执行","icon":"clock-3"},{"id":"reviews","label":"背诵复习","shortLabel":"复习","description":"掌握度与到期队列","icon":"brain","bottom":true},{"id":"mistakes","label":"错题薄弱点","shortLabel":"错题","description":"错因、思路与再次作答","icon":"notebook-pen"},{"id":"mocks","label":"模考分析","shortLabel":"模考","description":"分数、用时与题型反馈","icon":"file-chart-column"},{"id":"weekly","label":"周复盘","shortLabel":"复盘","description":"把本周数据变成下周行动","icon":"chart-no-axes-column-increasing","bottom":true},{"id":"settings","label":"数据设置","shortLabel":"设置","description":"科目、本机数据与备份","icon":"settings"}].map(Object.freeze));
+const LUCIDE_ICON_NAMES=new Set(["arrow-right","bell","bike","book-open","book-open-text","brain","calendar-check","calendar-days","calendar-range","chart-no-axes-column-increasing","check","circle","circle-check","circle-ellipsis","circle-plus","circle-question-mark","database","download","dumbbell","file-chart-column","flame","footprints","graduation-cap","headphones","house","languages","layers-2","library-big","list-checks","menu","mic-vocal","newspaper","notebook-pen","palette","party-popper","pencil","play","plus","rotate-ccw","repeat-2","settings","shield-check","shopping-bag","soup","sparkles","square-check-big","stretch-horizontal","target","timer","clock-3","train-front","trash-2","type","wallet","x","zap"]);
+
+// Source: js/core/utils.js
+const STORAGE_KEY=WORKBENCH_CONFIG.storageKey;
+const $=(selector,root=document)=>root.querySelector(selector);
+const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
+const pad=value=>String(value).padStart(2,'0');
+const uid=(prefix='item')=>`${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,7)}`;
+const dateKey=(value=new Date())=>{const date=new Date(value);return`${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`};
+const today=()=>dateKey();
+const shiftDate=(offset,base=new Date())=>{const date=new Date(base);date.setDate(date.getDate()+Number(offset||0));return dateKey(date)};
+const parseDate=value=>new Date(`${value||today()}T12:00:00`);
+const mondayOf=(value=new Date())=>{const date=new Date(value),day=date.getDay()||7;date.setDate(date.getDate()-day+1);date.setHours(12,0,0,0);return date};
+const weekDates=(value=new Date())=>Array.from({length:7},(_,index)=>shiftDate(index,mondayOf(value)));
+const startOfWeek=()=>dateKey(mondayOf(new Date()));
+const endOfWeek=()=>shiftDate(6,mondayOf(new Date()));
+const daysBetween=(from,to)=>Math.ceil((parseDate(to)-parseDate(from))/86400000);
+const esc=value=>String(value??'').replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+const THEME_META={indigo:{label:'星夜靛蓝',color:'#e9ecfb'},sage:{label:'森林松绿',color:'#e4f0e3'},warm:{label:'陶土暖橙',color:'#f8e7db'}};
+const STATUS_LABELS={open:'进行中',done:'已完成',paused:'已暂停'};
+const formatDay=value=>value?new Intl.DateTimeFormat('zh-CN',{month:'numeric',day:'numeric',weekday:'short'}).format(new Date(`${value}T12:00:00`)):'—';
+const formatShortDay=value=>value?new Intl.DateTimeFormat('zh-CN',{month:'numeric',day:'numeric'}).format(parseDate(value)):'—';
+const formatWeekday=value=>value?new Intl.DateTimeFormat('zh-CN',{weekday:'short'}).format(parseDate(value)):'—';
+const sortByDate=(items,key='date')=>[...items].sort((a,b)=>String(b[key]||'').localeCompare(String(a[key]||'')));
+const clamp=(value,min,max)=>Math.min(max,Math.max(min,Number(value)||0));
+const percentage=(value,total)=>total?Math.round(Number(value||0)/Number(total)*100):0;
+const sum=(items,reader=item=>item)=>items.reduce((total,item)=>total+Number(reader(item)||0),0);
+const average=items=>items.length?sum(items)/items.length:0;
+const numberText=(value,digits=0)=>Number(value||0).toLocaleString('zh-CN',{maximumFractionDigits:digits,minimumFractionDigits:digits});
+const inRange=(date,start,end)=>date>=start&&date<=end;
+
+// Source: js/core/icons.js
+function icon(name,options={}){
+  const iconName=LUCIDE_ICON_NAMES.has(name)?name:'circle-question-mark';
+  const className=options.className?` ${esc(options.className)}`:'';
+  return`<i class="app-icon${className}" data-icon="${iconName}" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><use href="#lucide-${iconName}"></use></svg></i>`;
+}
+
+// Source: js/core/data.js
+const SCHEMA_VERSION=2;
+const DATA_ARRAYS=['subjects','stages','tasks','focusSessions','reviews','mistakes','mocks','weeklyReviews'];
+
+function seededState(){
+  return{
+    version:SCHEMA_VERSION,
+    activeView:WORKBENCH_CONFIG.defaultView,
+    settings:{theme:'indigo',mobileNavigationMode:WORKBENCH_CONFIG.mobileNavigation.mode,mobileNavCollapsed:WORKBENCH_CONFIG.mobileNavigation.defaultCollapsed},
+    profile:{name:'林同学',context:'2027 考研 · 计算机方向',targetSchool:'南京大学',major:'计算机科学与技术',examDate:'',examDateVerified:false,currentStageId:'stage-strengthen',officialNote:'考试日期与招生要求请以研招网和招生单位公告为准。'},
+    subjects:[
+      {id:'subject-politics',name:'思想政治理论',shortName:'政治',note:'背诵、选择题与时政资料由用户维护'},
+      {id:'subject-english',name:'英语（一）',shortName:'英语',note:'真题阅读、写作与词汇复习'},
+      {id:'subject-math',name:'数学（一）',shortName:'数学',note:'高数、线代与概率统计'},
+      {id:'subject-major',name:'计算机学科专业基础',shortName:'专业课',note:'数据结构、组成原理、操作系统与网络'},
+    ],
+    stages:[
+      {id:'stage-foundation',title:'基础阶段',startDate:shiftDate(-105),endDate:shiftDate(-20),goal:'完成核心教材第一轮，建立知识点和错题索引。',weeklyTarget:'每周完成 5 个章节任务并复测旧错题。',status:'done'},
+      {id:'stage-strengthen',title:'强化阶段',startDate:shiftDate(-19),endDate:shiftDate(68),goal:'以真题和专题训练暴露薄弱点，稳定到期复习。',weeklyTarget:'两次限时题组、三次背诵复测、一场分科模考。',status:'active'},
+      {id:'stage-sprint',title:'冲刺阶段',startDate:shiftDate(69),endDate:shiftDate(115),goal:'完成整套模考与重点回炉，保持作息和答题节奏。',weeklyTarget:'两场整套模考，集中处理仍未解决的高频错题。',status:'upcoming'},
+    ],
+    tasks:[
+      {id:'task-math-linear',subjectId:'subject-math',title:'线代强化题组：线性相关',type:'做题',targetAmount:25,unit:'题',actualAmount:12,dueDate:today(),status:'open',source:'线代强化讲义第 3 章',note:'限时完成，错题进入薄弱点。'},
+      {id:'task-english-reading',subjectId:'subject-english',title:'英语真题阅读 2018 Text 2',type:'真题',targetAmount:1,unit:'篇',actualAmount:.4,dueDate:today(),status:'open',source:'英语一历年真题',note:'完成后复盘长难句和错误选项。'},
+      {id:'task-politics-recall',subjectId:'subject-politics',title:'复述唯物史观核心框架',type:'背诵',targetAmount:4,unit:'知识点',actualAmount:4,dueDate:today(),status:'done',source:'政治强化笔记',note:'闭卷复述后再核对关键词。'},
+      {id:'task-major-os',subjectId:'subject-major',title:'操作系统进程同步专题',type:'学习',targetAmount:2,unit:'小节',actualAmount:1,dueDate:shiftDate(1),status:'open',source:'王道操作系统',note:'同步记录 PV 操作错题。'},
+      {id:'task-speed-drill',subjectId:'subject-math',title:'数学限时小题训练',type:'做题',targetAmount:20,unit:'题',actualAmount:0,dueDate:shiftDate(4),status:'open',source:'上周复盘生成',note:'控制在 45 分钟内，重点观察速度。'},
+      {id:'task-math-calculus',subjectId:'subject-math',title:'二重积分计算专项',type:'做题',targetAmount:30,unit:'题',actualAmount:22,dueDate:shiftDate(-1),status:'open',source:'高数强化讲义第 7 章',note:'先判断积分区域，再选择坐标系。'},
+      {id:'task-math-probability',subjectId:'subject-math',title:'随机变量分布题组',type:'做题',targetAmount:18,unit:'题',actualAmount:18,dueDate:shiftDate(-2),status:'done',source:'概率论强化讲义第 2 章',note:'离散型与连续型分开整理条件。'},
+      {id:'task-english-translation',subjectId:'subject-english',title:'2019 真题翻译逐句精练',type:'真题',targetAmount:5,unit:'句',actualAmount:3,dueDate:shiftDate(1),status:'open',source:'英语一 2019 翻译',note:'标出主干、从句和指代后再落笔。'},
+      {id:'task-english-writing',subjectId:'subject-english',title:'图表作文框架重写',type:'学习',targetAmount:2,unit:'篇',actualAmount:1,dueDate:shiftDate(3),status:'open',source:'英语写作训练册',note:'避免模板句堆叠，保留一版计时稿。'},
+      {id:'task-politics-choice',subjectId:'subject-politics',title:'马原选择题纠错',type:'做题',targetAmount:40,unit:'题',actualAmount:28,dueDate:shiftDate(2),status:'open',source:'政治 1000 题马原部分',note:'把错误选项对应到具体概念。'},
+      {id:'task-major-ds',subjectId:'subject-major',title:'数据结构图与排序专题',type:'学习',targetAmount:3,unit:'章节',actualAmount:3,dueDate:shiftDate(-4),status:'done',source:'王道数据结构',note:'用一张图对比各排序算法复杂度。'},
+      {id:'task-major-network',subjectId:'subject-major',title:'计算机网络传输层真题',type:'真题',targetAmount:24,unit:'题',actualAmount:8,dueDate:shiftDate(3),status:'open',source:'408 历年真题传输层专题',note:'重点记录窗口变化和序号推导。'},
+      {id:'task-calculus-rework',subjectId:'subject-math',title:'高数计算专项回炉',type:'复习',targetAmount:20,unit:'题',actualAmount:15,dueDate:shiftDate(-5),status:'done',source:'周复盘生成',note:'只做上周计算错误集中的题型。'},
+    ],
+    focusSessions:[
+      {id:'focus-1',taskId:'task-math-linear',subjectId:'subject-math',date:shiftDate(-1),duration:52,actualAmount:12,interruptions:1,note:'后半段速度下降，标记两道题复盘。'},
+      {id:'focus-2',taskId:'task-politics-recall',subjectId:'subject-politics',date:today(),duration:34,actualAmount:4,interruptions:0,note:'第四个知识点仍需提示词。'},
+      {id:'focus-3',taskId:'task-english-reading',subjectId:'subject-english',date:shiftDate(-3),duration:46,actualAmount:.4,interruptions:2,note:'定位速度尚可，两个选项理由不够清楚。'},
+      {id:'focus-4',taskId:'task-major-os',subjectId:'subject-major',date:today(),duration:61,actualAmount:.5,interruptions:1,note:'PV 操作例题需要再独立推一遍。'},
+      {id:'focus-5',taskId:'task-math-calculus',subjectId:'subject-math',date:shiftDate(-2),duration:58,actualAmount:10,interruptions:0,note:'直角坐标区域判断稳定，换元仍慢。'},
+      {id:'focus-6',taskId:'task-math-calculus',subjectId:'subject-math',date:shiftDate(-1),duration:47,actualAmount:12,interruptions:1,note:'完成剩余基础题，留两道综合题回炉。'},
+      {id:'focus-7',taskId:'task-english-translation',subjectId:'subject-english',date:shiftDate(-2),duration:39,actualAmount:2,interruptions:0,note:'定语从句层级判断比上周快。'},
+      {id:'focus-8',taskId:'task-english-translation',subjectId:'subject-english',date:today(),duration:31,actualAmount:1,interruptions:0,note:'第三句指代关系需要回看原文。'},
+      {id:'focus-9',taskId:'task-politics-choice',subjectId:'subject-politics',date:shiftDate(-3),duration:43,actualAmount:16,interruptions:1,note:'商品二因素与劳动二重性容易串。'},
+      {id:'focus-10',taskId:'task-politics-choice',subjectId:'subject-politics',date:shiftDate(-1),duration:36,actualAmount:12,interruptions:0,note:'错项辨析速度提升。'},
+      {id:'focus-11',taskId:'task-major-ds',subjectId:'subject-major',date:shiftDate(-4),duration:72,actualAmount:1,interruptions:1,note:'图的遍历和最小生成树完成对比。'},
+      {id:'focus-12',taskId:'task-major-network',subjectId:'subject-major',date:shiftDate(-2),duration:54,actualAmount:8,interruptions:2,note:'拥塞窗口变化仍需画时间轴。'},
+      {id:'focus-13',taskId:'task-calculus-rework',subjectId:'subject-math',date:shiftDate(-5),duration:49,actualAmount:8,interruptions:0,note:'计算失误集中在换元后的边界。'},
+      {id:'focus-14',taskId:'task-math-probability',subjectId:'subject-math',date:shiftDate(-3),duration:45,actualAmount:9,interruptions:0,note:'分布函数题型正确率稳定。'},
+    ],
+    reviews:[
+      {id:'review-history-view',subjectId:'subject-politics',title:'唯物史观：社会存在与社会意识',source:'政治强化笔记',mastery:'medium',lastReviewDate:shiftDate(-5),nextReviewDate:today(),result:'能复述主干，例子容易遗漏。',note:'本次先闭卷写框架，再补关键词。',sourceType:'manual',sourceId:''},
+      {id:'review-linear-rank',subjectId:'subject-math',title:'向量组秩与线性相关',source:'线代错题 #12',mastery:'weak',lastReviewDate:shiftDate(-3),nextReviewDate:shiftDate(-1),result:'条件判断仍混淆。',note:'用三个反例重新自测。',sourceType:'mistake',sourceId:'mistake-linear'},
+      {id:'review-vocab-yield',subjectId:'subject-english',title:'yield / render / account for',source:'英语真题 2018 Text 1',mastery:'strong',lastReviewDate:shiftDate(-7),nextReviewDate:shiftDate(4),result:'三词均能放回语境。',note:'下次只做语境回忆。',sourceType:'manual',sourceId:''},
+      {id:'review-os-deadlock',subjectId:'subject-major',title:'死锁的四个必要条件',source:'王道操作系统',mastery:'medium',lastReviewDate:shiftDate(-2),nextReviewDate:shiftDate(2),result:'能列出条件，银行家算法步骤不稳。',note:'下次配一道资源分配图。',sourceType:'manual',sourceId:''},
+      {id:'review-politics-development',subjectId:'subject-politics',title:'新发展理念五个维度',source:'政治强化笔记第 6 讲',mastery:'medium',lastReviewDate:shiftDate(-6),nextReviewDate:shiftDate(1),result:'五个维度能写全，举例仍不熟。',note:'每个维度补一个现实材料。',sourceType:'manual',sourceId:''},
+      {id:'review-history-timeline',subjectId:'subject-politics',title:'近代史重大会议时间轴',source:'史纲时间轴整理',mastery:'weak',lastReviewDate:shiftDate(-4),nextReviewDate:shiftDate(-2),result:'遵义会议和瓦窑堡会议节点混淆。',note:'按背景、内容、意义三列重新默写。',sourceType:'mistake',sourceId:'mistake-history-meeting'},
+      {id:'review-writing-expression',subjectId:'subject-english',title:'图表作文趋势表达',source:'英语写作训练册',mastery:'medium',lastReviewDate:shiftDate(-7),nextReviewDate:today(),result:'增长和下降表达稳定，对比句较单一。',note:'加入倍数、占比和转折三组表达。',sourceType:'manual',sourceId:''},
+      {id:'review-integral-region',subjectId:'subject-math',title:'二重积分区域换序',source:'高数错题 #27',mastery:'weak',lastReviewDate:shiftDate(-3),nextReviewDate:today(),result:'能画区域，边界函数偶尔写反。',note:'先画垂线再写积分限。',sourceType:'mistake',sourceId:'mistake-integral-order'},
+      {id:'review-cache-map',subjectId:'subject-major',title:'Cache 地址映射与缺失判断',source:'专业课阶段模考第 18 题',mastery:'weak',lastReviewDate:shiftDate(-5),nextReviewDate:shiftDate(1),result:'组相联位数拆分仍需提示。',note:'分别用直接、全相联、组相联各算一遍。',sourceType:'mistake',sourceId:'mistake-cache-map'},
+      {id:'review-tcp-window',subjectId:'subject-major',title:'TCP 滑动窗口与确认号',source:'408 传输层专题',mastery:'medium',lastReviewDate:shiftDate(-4),nextReviewDate:shiftDate(3),result:'能计算确认号，窗口收缩场景不熟。',note:'下次配合时序图完成两道题。',sourceType:'manual',sourceId:''},
+    ],
+    mistakes:[
+      {id:'mistake-linear',subjectId:'subject-math',taskId:'task-math-linear',mockId:'',title:'已知向量组关系判断秩',source:'线代强化讲义第 3 章第 12 题',reason:'把“可由其余向量线性表示”和“向量组等价”混为一谈。',correctIdea:'先写出包含关系，再分别比较两个向量组的秩。',lastAttemptDate:shiftDate(-3),nextReviewDate:today(),status:'reviewing',reviewId:'review-linear-rank'},
+      {id:'mistake-reading',subjectId:'subject-english',taskId:'task-english-reading',mockId:'',title:'阅读主旨题过度推断',source:'英语真题 2018 Text 1',reason:'把段落中的局部评价扩大成全文立场。',correctIdea:'先找各段共同对象，再排除只覆盖单段的选项。',lastAttemptDate:shiftDate(-4),nextReviewDate:shiftDate(1),status:'open',reviewId:''},
+      {id:'mistake-os-pv',subjectId:'subject-major',taskId:'task-major-os',mockId:'mock-major-1',title:'PV 操作执行顺序',source:'专业课阶段模考第 36 题',reason:'没有先判断信号量含义，直接套生产者消费者模板。',correctIdea:'先定义资源与同步关系，再逐行检查 P/V 的位置。',lastAttemptDate:shiftDate(-8),nextReviewDate:shiftDate(2),status:'open',reviewId:''},
+      {id:'mistake-integral-order',subjectId:'subject-math',taskId:'task-math-calculus',mockId:'mock-math-2',title:'二重积分交换积分次序',source:'数学强化模考 B 第 19 题',reason:'没有画出区域就直接交换上下限，遗漏分段。',correctIdea:'先画区域并找交点，再按扫描方向决定是否分段。',lastAttemptDate:shiftDate(-6),nextReviewDate:today(),status:'reviewing',reviewId:'review-integral-region'},
+      {id:'mistake-history-meeting',subjectId:'subject-politics',taskId:'task-politics-choice',mockId:'',title:'抗战时期会议时间线',source:'史纲选择题第 74 题',reason:'只记结论，没有结合会议发生的历史背景。',correctIdea:'按时间、背景、主要内容、历史意义建立四列时间轴。',lastAttemptDate:shiftDate(-5),nextReviewDate:shiftDate(-2),status:'reviewing',reviewId:'review-history-timeline'},
+      {id:'mistake-cache-map',subjectId:'subject-major',taskId:'task-major-os',mockId:'mock-major-1',title:'组相联 Cache 地址拆分',source:'专业课阶段模考第 18 题',reason:'把组号位数按 Cache 总行数计算，忽略了每组行数。',correctIdea:'先求组数，再按块内地址、组号、标记的顺序拆分。',lastAttemptDate:shiftDate(-8),nextReviewDate:shiftDate(1),status:'reviewing',reviewId:'review-cache-map'},
+      {id:'mistake-translation-reference',subjectId:'subject-english',taskId:'task-english-translation',mockId:'',title:'翻译题代词指代错误',source:'英语一 2019 翻译第 48 题',reason:'只根据就近名词确定 it 的指代，没有检查上下文逻辑。',correctIdea:'先回到前一句找同一语义对象，再把候选指代代回原句。',lastAttemptDate:shiftDate(-2),nextReviewDate:shiftDate(2),status:'open',reviewId:''},
+      {id:'mistake-probability-density',subjectId:'subject-math',taskId:'task-math-probability',mockId:'mock-math-1',title:'二维密度函数归一化',source:'数学强化阶段模考 A 第 21 题',reason:'积分区域拆分不完整，导致归一化常数计算错误。',correctIdea:'先根据非零区域画图，再利用二重积分等于 1 求常数。',lastAttemptDate:shiftDate(-12),nextReviewDate:shiftDate(6),status:'resolved',reviewId:''},
+    ],
+    mocks:[
+      {id:'mock-math-baseline',subjectId:'subject-math',title:'数学强化摸底卷',date:shiftDate(-26),score:96,totalScore:150,duration:180,weakAreas:'极限计算、概率分布',note:'基础题丢分较多，先恢复计算稳定性。'},
+      {id:'mock-major-baseline',subjectId:'subject-major',title:'408 强化摸底卷',date:shiftDate(-22),score:101,totalScore:150,duration:173,weakAreas:'图算法、Cache 映射',note:'数据结构步骤题表达不完整。'},
+      {id:'mock-math-1',subjectId:'subject-math',title:'数学强化阶段模考 A',date:shiftDate(-12),score:104,totalScore:150,duration:176,weakAreas:'线代选择题、二重积分计算速度',note:'正确率尚可，但前半程用时过多。'},
+      {id:'mock-english-1',subjectId:'subject-english',title:'英语阅读限时测试 01',date:shiftDate(-10),score:28,totalScore:40,duration:69,weakAreas:'主旨题、长难句指代',note:'细节题定位较稳，主旨判断容易扩大范围。'},
+      {id:'mock-major-1',subjectId:'subject-major',title:'专业课阶段模考 01',date:shiftDate(-8),score:112,totalScore:150,duration:168,weakAreas:'PV 操作、缓存映射',note:'数据结构较稳，操作系统仍需要复测。'},
+      {id:'mock-math-2',subjectId:'subject-math',title:'数学强化阶段模考 B',date:shiftDate(-6),score:113,totalScore:150,duration:170,weakAreas:'二重积分换序、线代证明题',note:'选择题速度提升，综合题书写仍需压缩。'},
+    ],
+    weeklyReviews:[
+      {id:'weekly-3',startDate:shiftDate(-24),endDate:shiftDate(-18),wins:'重新建立数学每日计算节奏，专业课完成数据结构第一轮回顾。',difficulty:'上午启动较慢，英语阅读常被挤到晚上。',keep:'保留起床后第一小时数学计算。',adjust:'将英语阅读固定在午后，不再作为机动任务。',nextFocus:'稳定四科每日触达，完成数据结构收尾。',generatedTaskId:'task-major-ds'},
+      {id:'weekly-2',startDate:shiftDate(-17),endDate:shiftDate(-11),wins:'四科都有真实执行记录，数学计算错误开始归类。',difficulty:'高数换元计算重复出错，模考后错题整理延迟。',keep:'保留数学错题当天复盘和政治闭卷复述。',adjust:'高数计算集中安排三次短训练，模考当天只做错因标记。',nextFocus:'减少高数计算失误，补齐模考错题。',generatedTaskId:'task-calculus-rework'},
+      {id:'weekly-1',startDate:shiftDate(-10),endDate:shiftDate(-4),wins:'完成两次数学限时训练，政治背诵能主动复述主干。',difficulty:'数学正确率尚可，但选择题速度不稳定；专业课错题没有及时复测。',keep:'保留上午数学限时训练和晚间 20 分钟政治回忆。',adjust:'每次模考结束后当天建立错题，并在 72 小时内安排第一次复测。',nextFocus:'提高数学小题速度，完成专业课错题回炉。',generatedTaskId:'task-speed-drill'},
+    ],
+  };
+}
+
+function emptyWorkbenchState(){
+  const initial=seededState();
+  return{
+    ...initial,
+    activeView:'settings',
+    profile:{...initial.profile,name:'考研同学',context:'我的考研工作台',targetSchool:'',major:'',examDate:'',examDateVerified:false,currentStageId:'',officialNote:'考试日期与招生要求请以研招网和招生单位公告为准。'},
+    subjects:[],stages:[],tasks:[],focusSessions:[],reviews:[],mistakes:[],mocks:[],weeklyReviews:[],
+  };
+}
+
+// Source: js/core/state.js
+const textValue=(value,fallback='')=>typeof value==='string'?value:fallback;
+const numberValue=(value,fallback=0)=>Number.isFinite(Number(value))?Number(value):fallback;
+const dateValue=(value,fallback=today())=>/^\d{4}-\d{2}-\d{2}$/.test(String(value||''))?String(value):fallback;
+const enumValue=(value,allowed,fallback)=>allowed.includes(value)?value:fallback;
+
+function normalizeRecord(key,item,index){
+  const source=item&&typeof item==='object'?item:{},id=textValue(source.id,`legacy-${key}-${index+1}`);
+  if(key==='subjects'){
+    const name=textValue(source.name,textValue(source.title,`科目 ${index+1}`));
+    return{...source,id,name,shortName:textValue(source.shortName,textValue(source.abbreviation,name.slice(0,6))),note:textValue(source.note,textValue(source.description))};
+  }
+  if(key==='stages')return{...source,id,title:textValue(source.title,textValue(source.name,`阶段 ${index+1}`)),startDate:dateValue(source.startDate||source.start),endDate:dateValue(source.endDate||source.end,shiftDate(30)),goal:textValue(source.goal,textValue(source.description)),weeklyTarget:textValue(source.weeklyTarget,textValue(source.weeklyGoal)),status:enumValue(source.status,['upcoming','active','done'],'upcoming')};
+  if(key==='tasks')return{...source,id,subjectId:textValue(source.subjectId),title:textValue(source.title,textValue(source.name,`任务 ${index+1}`)),type:textValue(source.type,'学习'),targetAmount:Math.max(.1,numberValue(source.targetAmount??source.target,1)),unit:textValue(source.unit,'项'),actualAmount:Math.max(0,numberValue(source.actualAmount??source.actual,0)),dueDate:dateValue(source.dueDate||source.date),status:enumValue(source.status,['open','done','paused'],'open'),source:textValue(source.source,textValue(source.material)),note:textValue(source.note)};
+  if(key==='focusSessions')return{...source,id,taskId:textValue(source.taskId),subjectId:textValue(source.subjectId),date:dateValue(source.date),duration:Math.max(0,numberValue(source.duration??source.minutes,0)),actualAmount:Math.max(0,numberValue(source.actualAmount??source.actual,0)),interruptions:Math.max(0,numberValue(source.interruptions,0)),note:textValue(source.note)};
+  if(key==='reviews')return{...source,id,subjectId:textValue(source.subjectId),title:textValue(source.title,textValue(source.name,`复习项 ${index+1}`)),source:textValue(source.source),mastery:enumValue(source.mastery,['weak','medium','strong'],'weak'),lastReviewDate:dateValue(source.lastReviewDate||source.lastDate),nextReviewDate:dateValue(source.nextReviewDate||source.nextDate,shiftDate(3)),result:textValue(source.result),note:textValue(source.note),sourceType:textValue(source.sourceType,'manual'),sourceId:textValue(source.sourceId)};
+  if(key==='mistakes')return{...source,id,subjectId:textValue(source.subjectId),taskId:textValue(source.taskId),mockId:textValue(source.mockId),title:textValue(source.title,textValue(source.name,`错题 ${index+1}`)),source:textValue(source.source),reason:textValue(source.reason,textValue(source.cause)),correctIdea:textValue(source.correctIdea,textValue(source.solution)),lastAttemptDate:dateValue(source.lastAttemptDate||source.lastDate),nextReviewDate:dateValue(source.nextReviewDate||source.nextDate,shiftDate(3)),status:enumValue(source.status,['open','reviewing','resolved'],'open'),reviewId:textValue(source.reviewId)};
+  if(key==='mocks')return{...source,id,subjectId:textValue(source.subjectId),title:textValue(source.title,textValue(source.name,`模考 ${index+1}`)),date:dateValue(source.date),score:Math.max(0,numberValue(source.score,0)),totalScore:Math.max(1,numberValue(source.totalScore??source.total,150)),duration:Math.max(0,numberValue(source.duration??source.minutes,0)),weakAreas:textValue(source.weakAreas,textValue(source.weakness)),note:textValue(source.note)};
+  if(key==='weeklyReviews')return{...source,id,startDate:dateValue(source.startDate||source.start,startOfWeek()),endDate:dateValue(source.endDate||source.end,endOfWeek()),wins:textValue(source.wins),difficulty:textValue(source.difficulty,textValue(source.problems)),keep:textValue(source.keep),adjust:textValue(source.adjust),nextFocus:textValue(source.nextFocus,textValue(source.focus,`复盘 ${index+1}`)),generatedTaskId:textValue(source.generatedTaskId)};
+  return{...source,id};
+}
+
+function normalizeCollection(key,value){
+  if(!Array.isArray(value))return[];
+  const seen=new Set();
+  return value.filter(item=>item&&typeof item==='object').map((item,index)=>{
+    const normalized=normalizeRecord(key,item,index);
+    if(seen.has(normalized.id))normalized.id=`${normalized.id}-legacy-${index+1}`;
+    seen.add(normalized.id);return normalized;
+  });
+}
+
+function normalizeState(saved){
+  const defaults=emptyWorkbenchState(),source=saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{};
+  const next={version:SCHEMA_VERSION,activeView:textValue(source.activeView,WORKBENCH_CONFIG.defaultView),settings:{...defaults.settings,...(source.settings&&typeof source.settings==='object'?source.settings:{})},profile:{...defaults.profile,...(source.profile&&typeof source.profile==='object'?source.profile:{})}};
+  DATA_ARRAYS.forEach(key=>{next[key]=normalizeCollection(key,source[key])});
+  if(next.profile.targetSchool==='示例大学')next.profile.targetSchool='南京大学';
+  if(next.profile.context==='2027 考研 · 个人空间')next.profile.context='2027 考研 · 计算机方向';
+  if(!THEME_META[next.settings.theme])next.settings.theme='indigo';
+  if(!['drawer','rail'].includes(next.settings.mobileNavigationMode))next.settings.mobileNavigationMode=WORKBENCH_CONFIG.mobileNavigation.mode;
+  next.settings.mobileNavCollapsed=Boolean(next.settings.mobileNavCollapsed);
+  if(!FEATURE_REGISTRY.some(feature=>feature.id===next.activeView))next.activeView=WORKBENCH_CONFIG.defaultView;
+  if(!next.stages.some(stage=>stage.id===next.profile.currentStageId))next.profile.currentStageId=next.stages.find(stage=>stage.status==='active')?.id||next.stages[0]?.id||'';
+  return next;
+}
+let loadStateWarning='';
+let storageRecoveryRequired=false;
+function loadState(){
+  let saved;
+  try{saved=localStorage.getItem(STORAGE_KEY)}catch(error){console.error('无法读取本机数据',error);loadStateWarning='无法读取本机数据，请检查浏览器存储权限。';return emptyWorkbenchState()}
+  if(saved===null){
+    const initial=seededState();
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(initial))}catch(error){console.error('无法保存初始内容',error);loadStateWarning='初始内容已载入，但当前浏览器无法保存修改。'}
+    return initial;
+  }
+  try{
+    const parsed=JSON.parse(saved);if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error('存档不是有效对象');
+    const normalized=normalizeState(parsed),serialized=JSON.stringify(normalized);
+    if(serialized!==saved){try{localStorage.setItem(STORAGE_KEY,serialized)}catch(error){console.error('旧字段已在页面中兼容，但暂时无法写回本机',error);loadStateWarning='旧数据已兼容显示，但当前浏览器无法保存结构升级。'}}
+    return normalized;
+  }catch(error){console.error('本机数据无法读取，未执行自动覆盖',error);storageRecoveryRequired=true;loadStateWarning='本机数据无法读取；可在数据设置中导入备份或恢复初始内容。';return emptyWorkbenchState()}
+}
+function validateImport(input){
+  if(!input||typeof input!=='object')throw new Error('备份文件不是有效对象');
+  DATA_ARRAYS.forEach(key=>{if(!Array.isArray(input[key]))throw new Error(`备份缺少 ${key} 数据列表`)});
+  DATA_ARRAYS.forEach(key=>{const ids=input[key].map(item=>item?.id);if(ids.some((id,index)=>!id||ids.indexOf(id)!==index))throw new Error(`${key} 存在空白或重复 ID`)});
+  const subjectIds=new Set(input.subjects.map(item=>item.id)),stageIds=new Set(input.stages.map(item=>item.id)),taskIds=new Set(input.tasks.map(item=>item.id)),mockIds=new Set(input.mocks.map(item=>item.id)),reviewIds=new Set(input.reviews.map(item=>item.id));
+  if(input.profile?.currentStageId&&!stageIds.has(input.profile.currentStageId))throw new Error('当前阶段引用不存在');
+  for(const key of ['tasks','reviews','mistakes','mocks'])if(input[key].some(item=>!subjectIds.has(item.subjectId)))throw new Error(`${key} 引用了不存在的科目`);
+  if(input.focusSessions.some(item=>!taskIds.has(item.taskId)||!subjectIds.has(item.subjectId)))throw new Error('专注记录引用了不存在的任务或科目');
+  if(input.mistakes.some(item=>(item.taskId&&!taskIds.has(item.taskId))||(item.mockId&&!mockIds.has(item.mockId))||(item.reviewId&&!reviewIds.has(item.reviewId))))throw new Error('错题记录存在无效关联');
+  if(input.weeklyReviews.some(item=>item.generatedTaskId&&!taskIds.has(item.generatedTaskId)))throw new Error('周复盘引用了不存在的生成任务');
+  return normalizeState(input);
+}
+function persist(force=false){if(storageRecoveryRequired&&!force)return false;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));return true}catch(error){console.error('保存本机数据失败',error);showToast('本机数据保存失败，请先导出备份');return false}}
+function replaceState(next){state=validateImport(next);storageRecoveryRequired=false;persist(true);renderNavigation();renderAll()}
+function subjectFor(id){return state.subjects.find(item=>item.id===id)}
+function taskFor(id){return state.tasks.find(item=>item.id===id)}
+function stageFor(id){return state.stages.find(item=>item.id===id)}
+function mockFor(id){return state.mocks.find(item=>item.id===id)}
+function activeStage(){return stageFor(state.profile.currentStageId)||state.stages.find(item=>item.status==='active')||state.stages[0]}
+function taskProgress(task){return clamp(percentage(task.actualAmount,task.targetAmount),0,100)}
+function dueReviews(){return state.reviews.filter(item=>item.mastery!=='strong'&&item.nextReviewDate<=today()).sort((a,b)=>a.nextReviewDate.localeCompare(b.nextReviewDate))}
+function dueMistakes(){return state.mistakes.filter(item=>item.status!=='resolved'&&item.nextReviewDate<=today()).sort((a,b)=>a.nextReviewDate.localeCompare(b.nextReviewDate))}
+function currentWeek(items,key='date'){return items.filter(item=>inRange(item[key],startOfWeek(),endOfWeek()))}
+function showToast(message){const toast=$('#toastLive');clearTimeout(toastTimer);toast.textContent=message;toast.classList.add('show');toastTimer=setTimeout(()=>toast.classList.remove('show'),2300)}
+function statusBadge(status,labels=STATUS_LABELS){return`<span class="status-badge ${esc(status)}">${esc(labels[status]||status)}</span>`}
+function emptyState(message,button=''){return`<div class="empty-state">${icon('circle-ellipsis')}<p>${esc(message)}</p>${button}</div>`}
+function applyTheme(){
+  const theme=THEME_META[state.settings.theme]?state.settings.theme:'indigo';state.settings.theme=theme;document.documentElement.dataset.theme=theme;
+  $('meta[name="theme-color"]')?.setAttribute('content',THEME_META[theme].color);
+  $$('[data-theme-choice]').forEach(button=>button.classList.toggle('active',button.dataset.themeChoice===theme));
+}
+
+let state=loadState();
+let toastTimer=null;
+let lastFocused=null;
+let lastMenuTrigger=null;
+let editorContext={type:null,id:null,seed:{}};
+let taskSubjectFilter='all';
+let taskStatusFilter='all';
+let mistakeStatusFilter='all';
+const app=$('#app');
+if(!app)throw new Error('缺少工作台根节点 #app');
+
+// Source: js/navigation.js
+const MOBILE_NAVIGATION=Object.freeze({...WORKBENCH_CONFIG.mobileNavigation});
+const fullNavigationButton=feature=>`<button class="nav-item" data-view-target="${feature.id}">${icon(feature.icon)}<span>${esc(feature.label)}</span><small>${esc(feature.description)}</small></button>`;
+const compactNavigationButton=feature=>`<button class="nav-item" data-view-target="${feature.id}" aria-label="${esc(feature.label)}"><span class="mobile-nav-icon">${icon(feature.icon)}</span><span>${esc(feature.shortLabel)}</span></button>`;
+const bottomNavigationButton=feature=>`<button class="nav-item" data-view-target="${feature.id}">${icon(feature.icon)}<span>${esc(feature.shortLabel)}</span></button>`;
+const MOBILE_NAVIGATION_MODES=['drawer','rail'];
+const currentMobileNavigationMode=()=>MOBILE_NAVIGATION_MODES.includes(state.settings.mobileNavigationMode)?state.settings.mobileNavigationMode:MOBILE_NAVIGATION.mode;
+const isMobileRailNavigation=()=>currentMobileNavigationMode()==='rail';
+const mobileNavigationModeChoices=()=>`<div class="navigation-mode-choices" role="group" aria-label="移动端侧边栏展开方式"><button class="navigation-mode-choice ${currentMobileNavigationMode()==='drawer'?'active':''}" type="button" data-mobile-navigation-mode="drawer" aria-pressed="${currentMobileNavigationMode()==='drawer'}"><b>抽屉覆盖</b><small>展开后覆盖内容，选择菜单后自动收起</small></button><button class="navigation-mode-choice ${currentMobileNavigationMode()==='rail'?'active':''}" type="button" data-mobile-navigation-mode="rail" aria-pressed="${currentMobileNavigationMode()==='rail'}"><b>侧栏推开</b><small>常驻页面左侧，可折叠，不遮挡内容</small></button></div>`;
+
+function configureMobileNavigation(){
+  app.dataset.mobileNavigation=currentMobileNavigationMode();
+  app.style.setProperty('--mobile-nav-rail-width',`${MOBILE_NAVIGATION.railWidth}px`);
+  app.style.setProperty('--mobile-nav-rail-wide-width',`${MOBILE_NAVIGATION.railWideWidth}px`);
+  const drawer=$('#mobileMenuDrawer');if(!drawer)return;
+  drawer.setAttribute('role',isMobileRailNavigation()?'complementary':'dialog');
+  if(isMobileRailNavigation())drawer.removeAttribute('aria-modal');else drawer.setAttribute('aria-modal','true');
+}
+function renderNavigation(){
+  configureMobileNavigation();
+  $('#desktopNav').innerHTML=FEATURE_REGISTRY.map(fullNavigationButton).join('');
+  $('#mobileNav').innerHTML=FEATURE_REGISTRY.map(isMobileRailNavigation()?compactNavigationButton:fullNavigationButton).join('');
+  const bottom=FEATURE_REGISTRY.filter(item=>item.bottom);
+  const quick=`<button class="nav-plus" type="button" data-menu-quick aria-label="${esc(WORKBENCH_CONFIG.quickLabel)}">${icon('plus')}</button>`;
+  $('#bottomNav').innerHTML=[...bottom.slice(0,2).map(bottomNavigationButton),quick,...bottom.slice(2).map(bottomNavigationButton)].join('');
+  $$('.topbar',app).forEach(header=>{if(!header.querySelector('[data-menu-toggle]'))header.insertAdjacentHTML('afterbegin',`<button class="top-menu-button" type="button" data-menu-toggle aria-label="展开侧边菜单" aria-expanded="false">${icon('menu')}</button>`)});
+  setMobileMenuCollapsed(Boolean(state.settings.mobileNavCollapsed),false);
+}
+function setMobileNavigationMode(mode,save=true){
+  if(!MOBILE_NAVIGATION_MODES.includes(mode)||mode===currentMobileNavigationMode())return false;
+  state.settings.mobileNavigationMode=mode;
+  state.settings.mobileNavCollapsed=mode==='drawer';
+  renderNavigation();
+  if(save)persist();
+  return true;
+}
+function setMobileMenuCollapsed(collapsed,save=true){
+  const nextCollapsed=Boolean(collapsed);state.settings.mobileNavCollapsed=nextCollapsed;
+  const drawer=$('#mobileMenuDrawer');
+  if(drawer){
+    drawer.classList.toggle('collapsed',nextCollapsed);drawer.classList.toggle('open',!nextCollapsed);drawer.setAttribute('aria-hidden',String(nextCollapsed));
+    app.classList.toggle('mobile-nav-collapsed',nextCollapsed);
+    const openLabel=isMobileRailNavigation()?'折叠侧边菜单':'关闭侧边菜单';
+    $$('[data-menu-toggle]',app).forEach(trigger=>{trigger.setAttribute('aria-expanded',String(!nextCollapsed));trigger.setAttribute('aria-label',nextCollapsed?'展开侧边菜单':openLabel)});
+  }
+  document.documentElement.classList.toggle('mobile-navigation-open',!nextCollapsed&&!isMobileRailNavigation()&&matchMedia('(max-width:1023px)').matches);
+  if(save)persist();
+}
+function restoreMobileMenuFocus(){
+  const target=lastMenuTrigger&&lastMenuTrigger.offsetParent!==null?lastMenuTrigger:$('.view.active [data-menu-toggle]');target?.focus?.();
+}
+function toggleMobileMenu(trigger){
+  const drawer=$('#mobileMenuDrawer');if(!drawer)return;
+  const collapsed=drawer.classList.contains('collapsed');if(collapsed)lastMenuTrigger=trigger||document.activeElement;
+  setMobileMenuCollapsed(!collapsed);
+  if(collapsed)setTimeout(()=>$('.nav-item.active',drawer)?.focus(),30);else restoreMobileMenuFocus();
+}
+function handleMobileNavigationBackdrop(event){
+  const drawer=$('#mobileMenuDrawer');if(isMobileRailNavigation()||!drawer||event.target!==drawer||drawer.classList.contains('collapsed'))return false;
+  setMobileMenuCollapsed(true);restoreMobileMenuFocus();return true;
+}
+function handleMobileNavigationKeydown(event){
+  const drawer=$('#mobileMenuDrawer');if(isMobileRailNavigation()||!drawer||drawer.classList.contains('collapsed'))return false;
+  if(event.key==='Escape'){event.preventDefault();setMobileMenuCollapsed(true);restoreMobileMenuFocus();return true}
+  if(event.key!=='Tab')return false;
+  const focusable=$$('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled])',drawer).filter(item=>item.offsetParent!==null);
+  if(!focusable.length)return false;
+  const first=focusable[0],last=focusable.at(-1);
+  if(!drawer.contains(document.activeElement)){event.preventDefault();first.focus();return true}
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();return true}
+  if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();return true}
+  return false;
+}
+function showView(view,save=true){
+  if(!FEATURE_REGISTRY.some(item=>item.id===view))view=WORKBENCH_CONFIG.defaultView;
+  const drawer=$('#mobileMenuDrawer'),restoreAfterSelection=!isMobileRailNavigation()&&drawer&&!drawer.classList.contains('collapsed');
+  state.activeView=view;if(!isMobileRailNavigation())setMobileMenuCollapsed(true,false);if(save)persist();
+  $$('.view').forEach(section=>section.classList.toggle('active',section.dataset.view===view));
+  $$('[data-view-target]').forEach(button=>button.classList.toggle('active',button.dataset.viewTarget===view));
+  window.scrollTo({top:0,behavior:'smooth'});renderRail();
+  if(restoreAfterSelection)requestAnimationFrame(()=>$('.view.active [data-menu-toggle]')?.focus());
+}
+function openModal(id){const modal=$(`#${id}`);if(!modal)return;lastFocused=document.activeElement;modal.classList.add('open');modal.setAttribute('aria-hidden','false');setTimeout(()=>$('input,select,textarea,button',modal)?.focus(),30)}
+function closeModal(id){const modal=$(`#${id}`);if(!modal)return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');lastFocused?.focus?.()}
+
+// Source: js/editor.js
+const field=(label,control,help='')=>`<label>${label}${control}${help?`<small class="field-help">${esc(help)}</small>`:''}</label>`;
+const input=(name,value='',type='text',extra='')=>`<input name="${name}" type="${type}" value="${esc(value)}" ${extra}>`;
+const select=(name,options,extra='')=>`<select name="${name}" ${extra}>${options}</select>`;
+const textarea=(name,value='',extra='')=>`<textarea name="${name}" ${extra}>${esc(value)}</textarea>`;
+const selected=(value,current)=>String(value)===String(current)?'selected':'';
+const optionList=(items,current,label=item=>item.name)=>items.map(item=>`<option value="${esc(item.id)}" ${selected(item.id,current)}>${esc(label(item))}</option>`).join('');
+
+function editorDefinition(type,id,seed={}){
+  if(type==='subject'){
+    const item=state.subjects.find(entry=>entry.id===id)||seed;
+    return{kicker:'SUBJECT',title:id?'编辑考试科目':'新增考试科目',body:`<div class="form-grid">${field('科目全称',input('name',item.name,'text','required maxlength="50"'))}${field('侧栏/卡片简称',input('shortName',item.shortName,'text','required maxlength="12"'))}</div>${field('范围备注',textarea('note',item.note,'maxlength="180"'),'科目与考试范围请依据目标院校公告维护。')}`};
+  }
+  if(type==='stage'){
+    const item=state.stages.find(entry=>entry.id===id)||seed;
+    const statusOptions=[['upcoming','未开始'],['active','当前阶段'],['done','已完成']].map(([value,label])=>`<option value="${value}" ${selected(value,item.status||'upcoming')}>${label}</option>`).join('');
+    return{kicker:'STUDY STAGE',title:id?'编辑备考阶段':'新增备考阶段',body:`${field('阶段名称',input('title',item.title,'text','required maxlength="40"'))}<div class="form-grid">${field('开始日期',input('startDate',item.startDate||today(),'date','required'))}${field('结束日期',input('endDate',item.endDate||shiftDate(30),'date','required'))}</div>${field('阶段状态',select('status',statusOptions))}${field('阶段目标',textarea('goal',item.goal,'required maxlength="240"'))}${field('每周检查项',textarea('weeklyTarget',item.weeklyTarget,'maxlength="200"'))}`};
+  }
+  if(type==='task'){
+    const item=state.tasks.find(entry=>entry.id===id)||seed;
+    const typeOptions=['学习','做题','真题','背诵','复习','模考'].map(value=>`<option ${selected(value,item.type||'学习')}>${value}</option>`).join('');
+    const statusOptions=Object.entries(STATUS_LABELS).map(([value,label])=>`<option value="${value}" ${selected(value,item.status||'open')}>${label}</option>`).join('');
+    return{kicker:'SUBJECT TASK',title:id?'编辑科目任务':'新增科目任务',body:`${field('任务名称',input('title',item.title,'text','required maxlength="80"'))}<div class="form-grid">${field('考试科目',select('subjectId',optionList(state.subjects,item.subjectId||state.subjects[0]?.id),'required'))}${field('任务类型',select('type',typeOptions))}${field('目标量',input('targetAmount',item.targetAmount||1,'number','required min="0.1" max="9999" step="0.1"'))}${field('单位',input('unit',item.unit||'项','text','required maxlength="12"'))}${field('实际完成量',input('actualAmount',item.actualAmount||0,'number','required min="0" max="9999" step="0.1"'))}${field('截止日期',input('dueDate',item.dueDate||today(),'date','required'))}</div>${field('状态',select('status',statusOptions))}${field('资料/章节',input('source',item.source,'text','maxlength="100"'))}${field('执行备注',textarea('note',item.note,'maxlength="240"'))}`};
+  }
+  if(type==='focus'){
+    const item=state.focusSessions.find(entry=>entry.id===id)||seed;
+    const taskOptions=optionList(state.tasks,item.taskId||state.tasks.find(task=>task.status==='open')?.id,task=>`${subjectFor(task.subjectId)?.shortName||'未分类'} · ${task.title}`);
+    return{kicker:'FOCUS SESSION',title:id?'编辑专注记录':'记录一次专注',body:`${field('关联任务',select('taskId',taskOptions,'required'),'专注必须关联任务，保存后会把本次完成量计入任务。')}<div class="form-grid">${field('日期',input('date',item.date||today(),'date','required'))}${field('专注时长（分钟）',input('duration',item.duration||45,'number','required min="1" max="720" step="1"'))}${field('本次完成量',input('actualAmount',item.actualAmount||0,'number','required min="0" max="9999" step="0.1"'))}${field('中断次数',input('interruptions',item.interruptions||0,'number','required min="0" max="99" step="1"'))}</div>${field('过程备注',textarea('note',item.note,'maxlength="240"'),'时长只代表投入，可记录卡点、速度或下一步。')}`};
+  }
+  if(type==='review'){
+    const item=state.reviews.find(entry=>entry.id===id)||seed;
+    const masteryOptions=[['weak','薄弱'],['medium','基本掌握'],['strong','稳定掌握']].map(([value,label])=>`<option value="${value}" ${selected(value,item.mastery||'weak')}>${label}</option>`).join('');
+    return{kicker:'RETRIEVAL REVIEW',title:id?'编辑复习知识点':'加入背诵复习',body:`${field('知识点/背诵项',input('title',item.title,'text','required maxlength="90"'))}<div class="form-grid">${field('考试科目',select('subjectId',optionList(state.subjects,item.subjectId||state.subjects[0]?.id),'required'))}${field('当前掌握度',select('mastery',masteryOptions))}${field('上次复习',input('lastReviewDate',item.lastReviewDate||today(),'date','required'))}${field('下次复习',input('nextReviewDate',item.nextReviewDate||shiftDate(3),'date','required'))}</div>${field('资料来源',input('source',item.source,'text','maxlength="100"'))}${field('本次自测结果',textarea('result',item.result,'maxlength="220"'),'记录闭卷回忆或作答结果，不只写“看过”。')}${field('下次复习提示',textarea('note',item.note,'maxlength="200"'))}`};
+  }
+  if(type==='mistake'){
+    const item=state.mistakes.find(entry=>entry.id===id)||seed;
+    const taskOptions=`<option value="">不关联任务</option>${optionList(state.tasks,item.taskId,task=>`${subjectFor(task.subjectId)?.shortName||'未分类'} · ${task.title}`)}`;
+    const mockOptions=`<option value="">不来自模考</option>${optionList(state.mocks,item.mockId,mock=>`${formatShortDay(mock.date)} · ${mock.title}`)}`;
+    const statusOptions=[['open','待处理'],['reviewing','复测中'],['resolved','已解决']].map(([value,label])=>`<option value="${value}" ${selected(value,item.status||'open')}>${label}</option>`).join('');
+    return{kicker:'MISTAKE / WEAK POINT',title:id?'编辑错题薄弱点':'记录错题薄弱点',body:`${field('错题/薄弱点标题',input('title',item.title,'text','required maxlength="90"'))}<div class="form-grid">${field('考试科目',select('subjectId',optionList(state.subjects,item.subjectId||state.subjects[0]?.id),'required'))}${field('状态',select('status',statusOptions))}${field('关联任务',select('taskId',taskOptions))}${field('来源模考',select('mockId',mockOptions))}${field('上次作答',input('lastAttemptDate',item.lastAttemptDate||today(),'date','required'))}${field('下次复测',input('nextReviewDate',item.nextReviewDate||shiftDate(3),'date','required'))}</div>${field('题目来源',input('source',item.source,'text','maxlength="120"'))}${field('错误原因',textarea('reason',item.reason,'required maxlength="260"'))}${field('正确思路',textarea('correctIdea',item.correctIdea,'required maxlength="260"'))}${!id?'<label class="check-row"><input name="createReview" type="checkbox" checked><span>同时加入背诵复习队列</span></label>':''}`};
+  }
+  if(type==='mock'){
+    const item=state.mocks.find(entry=>entry.id===id)||seed;
+    return{kicker:'MOCK EXAM',title:id?'编辑模考记录':'录入模考',body:`${field('试卷/模考名称',input('title',item.title,'text','required maxlength="90"'))}<div class="form-grid">${field('考试科目',select('subjectId',optionList(state.subjects,item.subjectId||state.subjects[0]?.id),'required'))}${field('日期',input('date',item.date||today(),'date','required'))}${field('得分',input('score',item.score||0,'number','required min="0" max="999" step="0.5"'))}${field('总分',input('totalScore',item.totalScore||150,'number','required min="1" max="999" step="0.5"'))}${field('用时（分钟）',input('duration',item.duration||180,'number','required min="1" max="720" step="1"'))}</div>${field('主要薄弱点',textarea('weakAreas',item.weakAreas,'required maxlength="240"'))}${field('复盘结论',textarea('note',item.note,'maxlength="240"'))}`};
+  }
+  if(type==='weekly'){
+    const item=state.weeklyReviews.find(entry=>entry.id===id)||seed;
+    return{kicker:'WEEKLY REVIEW',title:id?'编辑周复盘':'完成本周复盘',body:`<div class="form-grid">${field('开始日期',input('startDate',item.startDate||startOfWeek(),'date','required'))}${field('结束日期',input('endDate',item.endDate||endOfWeek(),'date','required'))}</div>${field('做得不错',textarea('wins',item.wins,'required maxlength="260"'))}${field('遇到的困难',textarea('difficulty',item.difficulty,'required maxlength="260"'))}${field('下周保留',textarea('keep',item.keep,'required maxlength="220"'))}${field('准备调整',textarea('adjust',item.adjust,'required maxlength="220"'))}${field('下周重点',input('nextFocus',item.nextFocus,'text','required maxlength="100"'))}${!item.generatedTaskId?`<div class="generated-task-fields"><label class="check-row"><input name="createTask" type="checkbox" checked><span>保存后同时生成一条下周任务</span></label><div class="form-grid">${field('下周任务名称',input('taskTitle',item.nextFocus||'落实本周复盘调整','text','maxlength="80"'))}${field('任务科目',select('taskSubjectId',optionList(state.subjects,state.subjects[0]?.id)))}${field('任务截止',input('taskDueDate',shiftDate(7),'date'))}</div></div>`:`<p class="linked-note">已生成关联任务：${esc(taskFor(item.generatedTaskId)?.title||'关联任务已缺失')}</p>`}`};
+  }
+  return null;
+}
+
+function openEditor(type,id=null,seed={}){
+  const definition=editorDefinition(type,id,seed);if(!definition)return;
+  editorContext={type,id,seed};$('#editorKicker').textContent=definition.kicker;$('#editorTitle').textContent=definition.title;$('#editorBody').innerHTML=definition.body;
+  const deleteButton=$('#editorDelete');deleteButton.hidden=!id;deleteButton.dataset.deleteType=type;deleteButton.dataset.deleteId=id||'';
+  closeModal('quickModal');openModal('editorModal');
+}
+
+function submitEditor(form){
+  const values=Object.fromEntries(new FormData(form).entries()),{type,id}=editorContext;
+  if(!type)throw new Error('未知记录类型');
+  if(type==='subject'){
+    const item=id?subjectFor(id):{id:uid('subject')};if(!item)throw new Error('找不到科目');
+    Object.assign(item,{name:values.name.trim(),shortName:values.shortName.trim(),note:values.note.trim()});if(!id)state.subjects.push(item);
+  }else if(type==='stage'){
+    if(values.endDate<values.startDate)throw new Error('阶段结束日期不能早于开始日期');
+    const item=id?stageFor(id):{id:uid('stage')};if(!item)throw new Error('找不到阶段');
+    Object.assign(item,{title:values.title.trim(),startDate:values.startDate,endDate:values.endDate,status:values.status,goal:values.goal.trim(),weeklyTarget:values.weeklyTarget.trim()});if(!id)state.stages.push(item);
+    if(item.status==='active'){state.stages.forEach(stage=>{if(stage.id!==item.id&&stage.status==='active')stage.status='upcoming'});state.profile.currentStageId=item.id}
+  }else if(type==='task'){
+    const item=id?taskFor(id):{id:uid('task')};if(!item)throw new Error('找不到任务');
+    Object.assign(item,{subjectId:values.subjectId,title:values.title.trim(),type:values.type,targetAmount:Number(values.targetAmount),unit:values.unit.trim(),actualAmount:Number(values.actualAmount),dueDate:values.dueDate,status:values.status,source:values.source.trim(),note:values.note.trim()});if(!id)state.tasks.push(item);
+  }else if(type==='focus'){
+    const task=taskFor(values.taskId);if(!task)throw new Error('关联任务不存在');
+    const item=id?state.focusSessions.find(entry=>entry.id===id):{id:uid('focus'),actualAmount:0};if(!item)throw new Error('找不到专注记录');
+    const previous=Number(item.actualAmount||0),nextAmount=Number(values.actualAmount||0);
+    Object.assign(item,{taskId:task.id,subjectId:task.subjectId,date:values.date,duration:Number(values.duration),actualAmount:nextAmount,interruptions:Number(values.interruptions),note:values.note.trim()});if(!id)state.focusSessions.push(item);
+    task.actualAmount=clamp(Number(task.actualAmount||0)+nextAmount-previous,0,Number(task.targetAmount||9999));if(task.actualAmount>=task.targetAmount)task.status='done';else if(task.status==='done')task.status='open';
+  }else if(type==='review'){
+    const item=id?state.reviews.find(entry=>entry.id===id):{id:uid('review'),sourceType:'manual',sourceId:''};if(!item)throw new Error('找不到复习记录');
+    Object.assign(item,{subjectId:values.subjectId,title:values.title.trim(),source:values.source.trim(),mastery:values.mastery,lastReviewDate:values.lastReviewDate,nextReviewDate:values.nextReviewDate,result:values.result.trim(),note:values.note.trim()});if(!id)state.reviews.push(item);
+  }else if(type==='mistake'){
+    const item=id?state.mistakes.find(entry=>entry.id===id):{id:uid('mistake'),reviewId:''};if(!item)throw new Error('找不到错题记录');
+    Object.assign(item,{subjectId:values.subjectId,taskId:values.taskId||'',mockId:values.mockId||'',title:values.title.trim(),source:values.source.trim(),reason:values.reason.trim(),correctIdea:values.correctIdea.trim(),lastAttemptDate:values.lastAttemptDate,nextReviewDate:values.nextReviewDate,status:values.status});if(!id)state.mistakes.push(item);
+    if(!id&&values.createReview){const review={id:uid('review'),subjectId:item.subjectId,title:item.title,source:item.source,mastery:'weak',lastReviewDate:item.lastAttemptDate,nextReviewDate:item.nextReviewDate,result:'由错题记录创建，等待再次作答。',note:item.correctIdea,sourceType:'mistake',sourceId:item.id};state.reviews.push(review);item.reviewId=review.id}
+  }else if(type==='mock'){
+    if(Number(values.score)>Number(values.totalScore))throw new Error('得分不能高于总分');
+    const item=id?mockFor(id):{id:uid('mock')};if(!item)throw new Error('找不到模考记录');
+    Object.assign(item,{subjectId:values.subjectId,title:values.title.trim(),date:values.date,score:Number(values.score),totalScore:Number(values.totalScore),duration:Number(values.duration),weakAreas:values.weakAreas.trim(),note:values.note.trim()});if(!id)state.mocks.push(item);
+  }else if(type==='weekly'){
+    if(values.endDate<values.startDate)throw new Error('复盘结束日期不能早于开始日期');
+    const item=id?state.weeklyReviews.find(entry=>entry.id===id):{id:uid('weekly'),generatedTaskId:''};if(!item)throw new Error('找不到周复盘');
+    Object.assign(item,{startDate:values.startDate,endDate:values.endDate,wins:values.wins.trim(),difficulty:values.difficulty.trim(),keep:values.keep.trim(),adjust:values.adjust.trim(),nextFocus:values.nextFocus.trim()});if(!id)state.weeklyReviews.push(item);
+    if(values.createTask&&!item.generatedTaskId){const task={id:uid('task'),subjectId:values.taskSubjectId,title:(values.taskTitle||values.nextFocus).trim(),type:'复习',targetAmount:1,unit:'项',actualAmount:0,dueDate:values.taskDueDate||shiftDate(7),status:'open',source:'周复盘生成',note:values.adjust.trim()};state.tasks.push(task);item.generatedTaskId=task.id}
+  }else throw new Error('未知记录类型');
+  persist();closeModal('editorModal');renderAll();showToast(id?'记录已更新':'记录已新增');
+}
+
+function deleteEditor(){
+  const {type,id}=editorContext;if(!id)return;
+  const labels={subject:'科目',stage:'阶段',task:'任务',focus:'专注记录',review:'复习项',mistake:'错题',mock:'模考',weekly:'周复盘'};
+  if(type==='subject'&&(state.tasks.some(item=>item.subjectId===id)||state.reviews.some(item=>item.subjectId===id)||state.mistakes.some(item=>item.subjectId===id)||state.mocks.some(item=>item.subjectId===id)||state.focusSessions.some(item=>item.subjectId===id)))throw new Error('该科目仍有任务或学习记录，不能删除');
+  if(type==='stage'&&state.profile.currentStageId===id)throw new Error('当前阶段不能删除，请先切换当前阶段');
+  if(type==='task'&&(state.focusSessions.some(item=>item.taskId===id)||state.mistakes.some(item=>item.taskId===id)||state.weeklyReviews.some(item=>item.generatedTaskId===id)))throw new Error('该任务仍有关联专注、错题或周复盘，不能删除');
+  if(type==='review'&&state.mistakes.some(item=>item.reviewId===id))throw new Error('该复习项由错题生成，请先处理关联错题');
+  if(type==='mistake'&&state.reviews.some(item=>item.sourceType==='mistake'&&item.sourceId===id))throw new Error('该错题仍有关联复习项，不能删除');
+  if(type==='mock'&&state.mistakes.some(item=>item.mockId===id))throw new Error('该模考仍有关联错题，不能删除');
+  if(!window.confirm(`确认删除这条${labels[type]||'记录'}吗？`))return;
+  const key={subject:'subjects',stage:'stages',task:'tasks',focus:'focusSessions',review:'reviews',mistake:'mistakes',mock:'mocks',weekly:'weeklyReviews'}[type];
+  if(!key)throw new Error('未知记录类型');state[key]=state[key].filter(item=>item.id!==id);persist();closeModal('editorModal');renderAll();showToast('记录已删除');
+}
+
+// Source: js/renderers.js
+const editButton=(type,id)=>`<button class="icon-button" data-editor="${type}" data-id="${id}" aria-label="编辑">${icon('pencil')}</button>`;
+const metricCard=(iconName,value,label,color='var(--primary)')=>`<article class="metric-card" style="--metric:${color}">${icon(iconName)}<div><b>${esc(value)}</b><small>${esc(label)}</small></div></article>`;
+const subjectName=id=>subjectFor(id)?.shortName||'未分类';
+const progressBar=value=>`<div class="progress-track" aria-label="完成 ${clamp(value,0,100)}%"><i style="width:${clamp(value,0,100)}%"></i></div>`;
+const MASTERY_LABELS={weak:'薄弱',medium:'基本掌握',strong:'稳定掌握'};
+const MISTAKE_LABELS={open:'待处理',reviewing:'复测中',resolved:'已解决'};
+const STAGE_LABELS={upcoming:'未开始',active:'当前阶段',done:'已完成'};
+
+function taskRow(task){
+  const progress=taskProgress(task),subject=subjectName(task.subjectId);
+  return`<div class="compact-row task-row"><button class="task-check ${task.status==='done'?'done':''}" data-task-toggle="${task.id}" aria-label="${task.status==='done'?'恢复任务':'完成任务'}">${icon(task.status==='done'?'check':'circle')}</button><div><b>${esc(task.title)}</b><small>${esc(subject)} · ${esc(task.type)} · ${formatDay(task.dueDate)}</small>${progressBar(progress)}</div><span class="progress-copy">${numberText(task.actualAmount,1)}/${numberText(task.targetAmount,1)} ${esc(task.unit)}</span></div>`;
+}
+function reviewRow(item){
+  const overdue=item.nextReviewDate<today(),due=item.nextReviewDate<=today();
+  return`<div class="compact-row"><span class="record-symbol ${overdue?'danger-symbol':''}">${icon('book-open-text')}</span><div><b>${esc(item.title)}</b><small>${esc(subjectName(item.subjectId))} · ${due?(overdue?'已逾期':'今天到期'):`${formatShortDay(item.nextReviewDate)} 复习`}</small></div><button class="soft-button compact-action" data-review-complete="${item.id}">${due?'完成复习':'提前复习'}</button></div>`;
+}
+
+function renderDashboard(){
+  const stage=activeStage(),todayTasks=state.tasks.filter(item=>item.dueDate===today()),weekFocus=sum(currentWeek(state.focusSessions),item=>item.duration),dueCount=dueReviews().length+dueMistakes().length;
+  const examReady=state.profile.examDate&&state.profile.examDateVerified,days=examReady?Math.max(0,daysBetween(today(),state.profile.examDate)):'待核验';
+  $('#dashboardSubtitle').textContent=WORKBENCH_CONFIG.tagline;
+  $('#welcomeTitle').textContent=`${state.profile.name}，今天从一件可完成的事开始`;
+  $('#welcomeCopy').textContent=`当前是${stage?.title||'未设置阶段'}。${stage?.weeklyTarget||'先建立阶段目标，再拆成科目任务。'}`;
+  $('#dashboardMetrics').innerHTML=[metricCard('calendar-days',days,examReady?'距离用户核验日期':'考试日期'),metricCard('square-check-big',`${todayTasks.filter(item=>item.status==='done').length}/${todayTasks.length}`,'今日任务'),metricCard('book-open-text',dueCount,'到期复习与错题','var(--rose)'),metricCard('timer',`${weekFocus} 分`,'本周专注','var(--teal)')].join('');
+  const ordered=[...todayTasks.filter(item=>item.status!=='done'),...todayTasks.filter(item=>item.status==='done')];
+  $('#dashboardTasks').innerHTML=ordered.map(taskRow).join('')||emptyState('今天还没有任务','<button class="primary" data-editor="task">新增今日任务</button>');
+  $('#dashboardReviews').innerHTML=dueReviews().slice(0,3).map(reviewRow).join('')||emptyState('当前没有到期复习');
+  const latestMock=sortByDate(state.mocks)[0],latestWeekly=sortByDate(state.weeklyReviews,'endDate')[0];
+  $('#dashboardFeedback').innerHTML=`<div class="feedback-grid"><div class="feedback-block"><span class="eyebrow">LATEST MOCK</span><b>${esc(latestMock?.title||'暂无模考')}</b><p>${latestMock?`${numberText(latestMock.score,1)}/${numberText(latestMock.totalScore,1)} · ${latestMock.duration} 分钟 · ${esc(latestMock.weakAreas)}`:'录入一次真实模考后，这里会显示分数、用时和薄弱点。'}</p></div><div class="feedback-block"><span class="eyebrow">NEXT WEEK</span><b>${esc(latestWeekly?.nextFocus||'还没有周复盘')}</b><p>${esc(latestWeekly?.adjust||'本周数据只有进入复盘并生成下一步，才算形成闭环。')}</p></div></div>`;
+}
+
+function renderPlans(){
+  const stage=activeStage(),examCopy=state.profile.examDate?`${formatDay(state.profile.examDate)}${state.profile.examDateVerified?' · 已由用户标记核验':' · 尚未核验'}`:'尚未填写考试日期';
+  $('#planLead').innerHTML=`<div><span class="eyebrow">TARGET / CURRENT STAGE</span><h1>${esc(state.profile.targetSchool)} · ${esc(state.profile.major)}</h1><p>${esc(stage?.goal||'请建立当前阶段。')} 当前考试日期：${esc(examCopy)}。</p><div class="plan-notice">${icon('shield-check')} ${esc(state.profile.officialNote)}</div></div><div class="lead-stat"><div><b>${state.subjects.length}</b><small>考试科目</small></div></div>`;
+  $('#stageGrid').innerHTML=[...state.stages].sort((a,b)=>a.startDate.localeCompare(b.startDate)).map(item=>`<article class="plan-card card ${item.id===state.profile.currentStageId?'current':''}"><div class="record-head"><div><span class="eyebrow">${formatShortDay(item.startDate)}—${formatShortDay(item.endDate)}</span><h2>${esc(item.title)}</h2></div><div class="record-actions">${statusBadge(item.status,STAGE_LABELS)}${editButton('stage',item.id)}</div></div><p>${esc(item.goal)}</p><div class="plan-week"><b>每周检查</b><span>${esc(item.weeklyTarget||'尚未设置')}</span></div>${item.id!==state.profile.currentStageId?`<button class="text-button" data-set-stage="${item.id}">设为当前阶段</button>`:''}</article>`).join('')||emptyState('还没有阶段计划');
+  $('#subjectGrid').innerHTML=state.subjects.map(subject=>{const tasks=state.tasks.filter(item=>item.subjectId===subject.id),open=tasks.filter(item=>item.status==='open').length,due=state.reviews.filter(item=>item.subjectId===subject.id&&item.nextReviewDate<=today()).length,mistakes=state.mistakes.filter(item=>item.subjectId===subject.id&&item.status!=='resolved').length;return`<article class="subject-card card"><div class="record-head"><div><span class="subject-mark">${esc(subject.shortName.slice(0,1))}</span><div><h2>${esc(subject.name)}</h2><small>${esc(subject.note)}</small></div></div>${editButton('subject',subject.id)}</div><div class="mini-metrics"><span><b>${open}</b>待做任务</span><span><b>${due}</b>到期复习</span><span><b>${mistakes}</b>未解决错题</span></div></article>`}).join('')||emptyState('还没有考试科目');
+}
+
+function renderTasks(){
+  const open=state.tasks.filter(item=>item.status==='open').length,done=state.tasks.filter(item=>item.status==='done').length,overdue=state.tasks.filter(item=>item.status==='open'&&item.dueDate<today()).length,week=state.tasks.filter(item=>inRange(item.dueDate,startOfWeek(),endOfWeek())).length;
+  $('#taskMetrics').innerHTML=[metricCard('circle',open,'进行中'),metricCard('circle-check',done,'已完成','var(--sage)'),metricCard('bell',overdue,'已逾期','var(--rose)'),metricCard('calendar-check',week,'本周任务','var(--teal)')].join('');
+  $('#taskFilters').innerHTML=`<label>科目<select data-task-filter="subject"><option value="all">全部科目</option>${optionList(state.subjects,taskSubjectFilter)}</select></label><label>状态<select data-task-filter="status"><option value="all" ${selected('all',taskStatusFilter)}>全部状态</option>${Object.entries(STATUS_LABELS).map(([value,label])=>`<option value="${value}" ${selected(value,taskStatusFilter)}>${label}</option>`).join('')}</select></label><span>显示会保留真实任务，不因筛选改变数据。</span>`;
+  let list=[...state.tasks];if(taskSubjectFilter!=='all')list=list.filter(item=>item.subjectId===taskSubjectFilter);if(taskStatusFilter!=='all')list=list.filter(item=>item.status===taskStatusFilter);list.sort((a,b)=>a.dueDate.localeCompare(b.dueDate)||a.status.localeCompare(b.status));
+  $('#taskGrid').innerHTML=list.map(item=>{const progress=taskProgress(item),overdueItem=item.status==='open'&&item.dueDate<today();return`<article class="record-card card task-card"><div class="record-head"><div><span class="eyebrow">${esc(subjectName(item.subjectId))} · ${esc(item.type)}</span><h2>${esc(item.title)}</h2></div><div class="record-actions">${statusBadge(item.status)}${editButton('task',item.id)}</div></div><div class="task-meta"><span class="${overdueItem?'overdue':''}">${icon('calendar-days')} ${formatDay(item.dueDate)}</span><span>${icon('library-big')} ${esc(item.source||'未填写资料')}</span></div><div class="task-progress-copy"><b>${numberText(item.actualAmount,1)} / ${numberText(item.targetAmount,1)} ${esc(item.unit)}</b><span>${progress}%</span></div>${progressBar(progress)}<p>${esc(item.note||'暂无执行备注')}</p><div class="button-row"><button class="soft-button" data-start-focus="${item.id}">${icon('timer')} 记录专注</button><button class="text-button" data-task-toggle="${item.id}">${item.status==='done'?'恢复为进行中':'标记完成'}</button></div></article>`}).join('')||emptyState('当前筛选下没有任务','<button class="primary" data-editor="task">新增任务</button>');
+}
+
+function renderFocus(){
+  const week=currentWeek(state.focusSessions),minutes=sum(week,item=>item.duration),sessions=week.length,interruptions=sum(week,item=>item.interruptions),averageMinutes=sessions?Math.round(minutes/sessions):0;
+  $('#focusLead').innerHTML=`<div><span class="eyebrow">EXECUTION EVIDENCE</span><h1>本周专注 ${minutes} 分钟</h1><p>${sessions} 次专注，平均 ${averageMinutes} 分钟，共记录 ${interruptions} 次中断。时长只说明投入，完成量、错题和模考才补充学习反馈。</p></div><div class="lead-stat"><div><b>${sessions}</b><small>本周记录</small></div></div>`;
+  const dates=weekDates(),values=dates.map(date=>sum(state.focusSessions.filter(item=>item.date===date),item=>item.duration)),max=Math.max(...values,30);$('#focusWeekRange').textContent=`${formatShortDay(dates[0])}—${formatShortDay(dates[6])}`;
+  $('#focusWeekBars').innerHTML=dates.map((date,index)=>`<div class="day-bar"><b>${values[index]||''}</b><i style="height:${Math.max(4,values[index]/max*86)}%"></i><small>${formatWeekday(date).replace('周','')}</small></div>`).join('');
+  $('#focusList').innerHTML=sortByDate(state.focusSessions).map(item=>{const task=taskFor(item.taskId);return`<article class="record-card card"><div class="record-head"><div><span class="eyebrow">${esc(subjectName(item.subjectId))} · ${formatDay(item.date)}</span><h2>${esc(task?.title||'关联任务已缺失')}</h2></div>${editButton('focus',item.id)}</div><div class="record-details"><div class="record-field"><b>${item.duration} 分钟</b><small>专注时长</small></div><div class="record-field"><b>${numberText(item.actualAmount,1)} ${esc(task?.unit||'项')}</b><small>本次完成量</small></div><div class="record-field"><b>${item.interruptions} 次</b><small>中断记录</small></div></div><p>${esc(item.note||'没有过程备注')}</p></article>`}).join('')||emptyState('还没有专注记录','<button class="primary" data-editor="focus">记录第一次专注</button>');
+}
+
+function renderReviews(){
+  const due=dueReviews(),upcoming=state.reviews.filter(item=>item.nextReviewDate>today()&&item.mastery!=='strong').length,weak=state.reviews.filter(item=>item.mastery==='weak').length,strong=state.reviews.filter(item=>item.mastery==='strong').length;
+  $('#reviewMetrics').innerHTML=[metricCard('bell',due.length,'到期/逾期','var(--rose)'),metricCard('calendar-check',upcoming,'已排期','var(--teal)'),metricCard('circle-question-mark',weak,'薄弱知识点','var(--amber)'),metricCard('circle-check',strong,'稳定掌握','var(--sage)')].join('');
+  $('#reviewLanes').innerHTML=`<article class="lane-card due"><b>今天先复习</b><span>${due.length} 项</span><p>到期项目会回到今天；完成后按当前掌握度生成一个可编辑的下次日期。</p></article><article class="lane-card"><b>当前复习节奏</b><span>3 / 7 / 14 天</span><p>薄弱、基本掌握、稳定掌握使用不同间隔；日期可以继续调整，不把固定间隔当成万能曲线。</p></article>`;
+  $('#reviewGrid').innerHTML=[...state.reviews].sort((a,b)=>a.nextReviewDate.localeCompare(b.nextReviewDate)).map(item=>{const dueItem=item.nextReviewDate<=today();return`<article class="record-card card review-card ${dueItem?'due-card':''}"><div class="record-head"><div><span class="eyebrow">${esc(subjectName(item.subjectId))} · ${esc(MASTERY_LABELS[item.mastery])}</span><h2>${esc(item.title)}</h2></div><div class="record-actions">${statusBadge(item.mastery,MASTERY_LABELS)}${editButton('review',item.id)}</div></div><div class="review-date"><span>${icon('calendar-check')} 下次：${formatDay(item.nextReviewDate)}</span><span>${icon('book-open')} 来源：${esc(item.source||'手动记录')}</span></div><div class="review-result"><b>上次自测</b><p>${esc(item.result||'尚未记录自测结果')}</p></div><p>${esc(item.note||'没有下次提示')}</p><button class="soft-button" data-review-complete="${item.id}">${dueItem?'完成本次复习':'提前完成复习'}</button></article>`}).join('')||emptyState('还没有复习知识点','<button class="primary" data-editor="review">新增知识点</button>');
+}
+
+function renderMistakes(){
+  const open=state.mistakes.filter(item=>item.status==='open').length,reviewing=state.mistakes.filter(item=>item.status==='reviewing').length,resolved=state.mistakes.filter(item=>item.status==='resolved').length,due=dueMistakes().length;
+  $('#mistakeMetrics').innerHTML=[metricCard('circle',open,'待处理'),metricCard('rotate-ccw',reviewing,'复测中','var(--amber)'),metricCard('circle-check',resolved,'已解决','var(--sage)'),metricCard('bell',due,'到期复测','var(--rose)')].join('');
+  $('#mistakeFilters').innerHTML=`<label>状态<select data-mistake-filter><option value="all" ${selected('all',mistakeStatusFilter)}>全部状态</option>${Object.entries(MISTAKE_LABELS).map(([value,label])=>`<option value="${value}" ${selected(value,mistakeStatusFilter)}>${label}</option>`).join('')}</select></label><span>错题只有记录错因、正确思路和再次作答，才不是静态资料库。</span>`;
+  let list=[...state.mistakes];if(mistakeStatusFilter!=='all')list=list.filter(item=>item.status===mistakeStatusFilter);list.sort((a,b)=>a.nextReviewDate.localeCompare(b.nextReviewDate));
+  $('#mistakeGrid').innerHTML=list.map(item=>`<article class="record-card card mistake-card"><div class="record-head"><div><span class="eyebrow">${esc(subjectName(item.subjectId))} · ${esc(item.source)}</span><h2>${esc(item.title)}</h2></div><div class="record-actions">${statusBadge(item.status,MISTAKE_LABELS)}${editButton('mistake',item.id)}</div></div><div class="mistake-columns"><div><b>错误原因</b><p>${esc(item.reason)}</p></div><div><b>正确思路</b><p>${esc(item.correctIdea)}</p></div></div><div class="task-meta"><span>${icon('calendar-check')} 下次复测 ${formatDay(item.nextReviewDate)}</span>${item.mockId?`<span>${icon('target')} ${esc(mockFor(item.mockId)?.title||'关联模考已缺失')}</span>`:''}</div><div class="button-row">${item.reviewId?'<button class="text-button" data-view-target="reviews">已加入复习队列</button>':`<button class="soft-button" data-mistake-review="${item.id}">加入复习队列</button>`}<button class="text-button" data-mistake-resolve="${item.id}">${item.status==='resolved'?'恢复处理':'标记已解决'}</button></div></article>`).join('')||emptyState('当前筛选下没有错题','<button class="primary" data-editor="mistake">记录错题</button>');
+}
+
+function renderMocks(){
+  const list=sortByDate(state.mocks),latest=list[0],rates=list.map(item=>percentage(item.score,item.totalScore)),averageRate=Math.round(average(rates));
+  $('#mockLead').innerHTML=`<div><span class="eyebrow">TEST UNDER TIME</span><h1>${latest?`${latest.title} · ${numberText(latest.score,1)}/${numberText(latest.totalScore,1)}`:'还没有模考记录'}</h1><p>${latest?`${latest.duration} 分钟，主要薄弱点：${esc(latest.weakAreas)}。`:'模考需要同时记录分数、用时、薄弱点和后续错题。'} 当前 ${list.length} 场模考平均得分率 ${averageRate||0}%。</p></div><div class="lead-stat"><div><b>${averageRate||'—'}${averageRate?'%':''}</b><small>平均得分率</small></div></div>`;
+  const chronological=[...list].reverse(),max=Math.max(...chronological.map(item=>percentage(item.score,item.totalScore)),50);$('#mockTrend').innerHTML=chronological.map(item=>{const rate=percentage(item.score,item.totalScore);return`<div class="score-bar"><b>${rate}%</b><i style="height:${Math.max(8,rate/max*120)}%"></i><small>${esc(subjectName(item.subjectId))}<br>${formatShortDay(item.date)}</small></div>`}).join('')||emptyState('录入模考后显示趋势');
+  $('#mockGrid').innerHTML=list.map(item=>{const related=state.mistakes.filter(mistake=>mistake.mockId===item.id).length;return`<article class="record-card card mock-card"><div class="record-head"><div><span class="eyebrow">${esc(subjectName(item.subjectId))} · ${formatDay(item.date)}</span><h2>${esc(item.title)}</h2></div>${editButton('mock',item.id)}</div><div class="mock-score"><b>${numberText(item.score,1)}</b><span>/ ${numberText(item.totalScore,1)}</span><small>${percentage(item.score,item.totalScore)}% · ${item.duration} 分钟</small></div><div class="review-result"><b>主要薄弱点</b><p>${esc(item.weakAreas)}</p></div><p>${esc(item.note||'尚未填写复盘结论')}</p><div class="button-row"><button class="soft-button" data-mock-mistake="${item.id}">${icon('notebook-pen')} 从本场添加错题</button><span class="linked-count">已关联 ${related} 条错题</span></div></article>`}).join('')||emptyState('还没有模考记录','<button class="primary" data-editor="mock">录入第一次模考</button>');
+}
+
+function weeklyStats(start=startOfWeek(),end=endOfWeek()){
+  const tasks=state.tasks.filter(item=>inRange(item.dueDate,start,end)),done=tasks.filter(item=>item.status==='done').length,sessions=state.focusSessions.filter(item=>inRange(item.date,start,end)),mocks=state.mocks.filter(item=>inRange(item.date,start,end));
+  return{tasks,done,completion:percentage(done,tasks.length),minutes:sum(sessions,item=>item.duration),sessions:sessions.length,due:state.reviews.filter(item=>inRange(item.nextReviewDate,start,end)).length,mocks};
+}
+function renderWeekly(){
+  const stats=weeklyStats();
+  $('#weeklyLead').innerHTML=`<div><span class="eyebrow">CLOSE THE LOOP</span><h1>复盘不是总结，是下周任务的输入</h1><p>本周任务完成 ${stats.done}/${stats.tasks.length}，专注 ${stats.minutes} 分钟，有 ${stats.due} 项复习到期、${stats.mocks.length} 场模考。先解释差距，再决定下周只改什么。</p></div><div class="lead-stat"><div><b>${stats.completion}%</b><small>任务完成率</small></div></div>`;
+  const subjectMinutes=state.subjects.map(subject=>({name:subject.shortName,value:sum(currentWeek(state.focusSessions).filter(item=>item.subjectId===subject.id),item=>item.duration)})).filter(item=>item.value);
+  $('#weeklyAutoSummary').innerHTML=`<div class="card-head"><div><span class="eyebrow">AUTO SUMMARY FROM LOCAL DATA</span><h2>本周自动汇总</h2></div><button class="text-button" data-editor="weekly">写周复盘</button></div><div class="summary-metrics"><span><b>${stats.tasks.length}</b>到期任务</span><span><b>${stats.minutes}</b>专注分钟</span><span><b>${dueMistakes().length}</b>到期错题</span><span><b>${stats.mocks.length}</b>模考</span></div><div class="subject-time-list">${subjectMinutes.map(item=>`<div><b>${esc(item.name)}</b>${progressBar(percentage(item.value,Math.max(...subjectMinutes.map(entry=>entry.value),1)))}<span>${item.value} 分</span></div>`).join('')||'<p>本周还没有专注记录。</p>'}</div><p class="field-help">这里只做规则汇总，不自动判断你的学习方案是否合理。</p>`;
+  $('#weeklyGrid').innerHTML=sortByDate(state.weeklyReviews,'endDate').map(item=>{const period=weeklyStats(item.startDate,item.endDate),generated=taskFor(item.generatedTaskId);return`<article class="record-card card weekly-card"><div class="record-head"><div><span class="eyebrow">${formatShortDay(item.startDate)}—${formatShortDay(item.endDate)} · 完成 ${period.completion}%</span><h2>${esc(item.nextFocus)}</h2></div>${editButton('weekly',item.id)}</div><div class="review-grid"><div><b>做得不错</b><p>${esc(item.wins)}</p></div><div><b>遇到困难</b><p>${esc(item.difficulty)}</p></div><div><b>下周保留</b><p>${esc(item.keep)}</p></div><div><b>准备调整</b><p>${esc(item.adjust)}</p></div></div>${generated?`<div class="generated-link">${icon('arrow-right')} 已生成任务：<button class="text-button" data-editor="task" data-id="${generated.id}">${esc(generated.title)}</button></div>`:''}</article>`}).join('')||emptyState('还没有周复盘','<button class="primary" data-editor="weekly">完成第一次复盘</button>');
+}
+
+function renderSettings(){
+  $('#settingsGrid').innerHTML=`<article class="settings-card card"><h2>${icon('target')} 目标与个人资料</h2><label>显示称呼<input data-profile-field="name" value="${esc(state.profile.name)}"></label><label>工作空间说明<input data-profile-field="context" value="${esc(state.profile.context)}"></label><label>目标院校<input data-profile-field="targetSchool" value="${esc(state.profile.targetSchool)}"></label><label>目标专业<input data-profile-field="major" value="${esc(state.profile.major)}"></label><label>考试日期<input data-profile-field="examDate" type="date" value="${esc(state.profile.examDate)}"></label><label class="check-row"><input data-profile-field="examDateVerified" type="checkbox" ${state.profile.examDateVerified?'checked':''}><span>我已根据当年官方公告核验此日期</span></label><label>官方信息备注<textarea data-profile-field="officialNote">${esc(state.profile.officialNote)}</textarea></label></article><article class="settings-card card"><h2>${icon('library-big')} 科目配置</h2><p>科目不是固定模板字段。修改名称会同步影响所有关联记录；已有记录的科目不能直接删除。</p><div class="settings-subjects">${state.subjects.map(item=>`<button class="soft-button" data-editor="subject" data-id="${item.id}">${esc(item.shortName)} · 编辑</button>`).join('')}<button class="primary" data-editor="subject">新增科目</button></div></article><article class="settings-card card"><h2>${icon('palette')} 主题颜色</h2><p>主题只改变当前设备上的显示，不影响业务数据。</p><div class="theme-choices">${Object.entries(THEME_META).map(([value,meta])=>`<button data-theme-choice="${value}" style="--chip:${meta.color}" aria-label="${meta.label}"></button>`).join('')}</div></article><article class="settings-card card"><h2>${icon('menu')} 移动导航</h2><p>仅影响 1023px 及以下屏幕。配置文件决定首次默认值，你的选择保存在当前浏览器。</p>${mobileNavigationModeChoices()}</article><article class="settings-card card"><h2>${icon('database')} 本机数据</h2><p>首次打开会写入完整初始内容；此后只读取当前浏览器里的这一份数据。清空后刷新仍保持为空。</p><div class="button-row"><button class="soft-button" data-action="export-data">${icon('download')} 导出 JSON</button><button class="soft-button" data-action="import-data">${icon('database')} 导入 JSON</button><button class="danger-button" data-action="clear-data">${icon('trash-2')} 清空全部数据</button><button class="soft-button" data-action="reset-data">${icon('rotate-ccw')} 恢复初始内容</button></div></article><article class="settings-card card boundary-card"><h2>${icon('shield-check')} 能力边界</h2><p>当前版本只处理用户手动维护的院校、科目、任务、专注、复习、错题、模考和复盘，并在本机做规则汇总。没有自动选校、语音拆任务、联网抓取招生或时政信息、万能遗忘曲线、上岸预测、账号或云同步。</p></article>`;
+  applyTheme();
+}
+
+function renderRail(){
+  const stage=activeStage(),nextTask=[...state.tasks].filter(item=>item.status==='open').sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0],latestMock=sortByDate(state.mocks)[0],latestWeekly=sortByDate(state.weeklyReviews,'endDate')[0];
+  $('#desktopRail').innerHTML=`<div class="rail-title"><h2>备考线索</h2><span>${esc(state.profile.targetSchool)} · ${esc(state.profile.major)}</span></div><article class="rail-card card"><span class="eyebrow">CURRENT STAGE</span><h3>${esc(stage?.title||'未设置当前阶段')}</h3><p>${esc(stage?.weeklyTarget||'请先建立阶段计划。')}</p></article><article class="rail-card card"><span class="eyebrow">NEXT TASK</span><h3>${esc(nextTask?.title||'当前没有进行中任务')}</h3><p>${nextTask?`${esc(subjectName(nextTask.subjectId))} · ${formatDay(nextTask.dueDate)}`:'可以从科目任务页新增。'}</p></article><article class="rail-card card"><span class="eyebrow">DUE REVIEW</span><h3>${dueReviews().length} 项知识点 · ${dueMistakes().length} 条错题</h3><p>到期项目会回到今天，完成后仍保留历史。</p></article><article class="rail-card card"><span class="eyebrow">LATEST MOCK</span><h3>${esc(latestMock?.title||'暂无模考')}</h3><p>${latestMock?`${percentage(latestMock.score,latestMock.totalScore)}% · ${esc(latestMock.weakAreas)}`:'录入后可关联错题和周复盘。'}</p></article><article class="rail-card card"><span class="eyebrow">NEXT WEEK</span><h3>${esc(latestWeekly?.nextFocus||'尚未完成周复盘')}</h3><p>下一步由用户根据真实记录决定。</p></article><article class="rail-card card"><span class="eyebrow">DATA</span><h3>本机保存</h3><p>离线单文件、JSON 备份；响应式布局不等于云同步。</p></article>`;
+}
+
+function renderAll(){
+  $$('[data-live-date]').forEach(item=>item.textContent=new Intl.DateTimeFormat('zh-CN',{month:'2-digit',day:'2-digit',weekday:'short'}).format(new Date()));
+  $('#sidebarName').textContent=state.profile.name;$('#sidebarContext').textContent=state.profile.context;
+  applyTheme();renderDashboard();renderPlans();renderTasks();renderFocus();renderReviews();renderMistakes();renderMocks();renderWeekly();renderSettings();showView(state.activeView||WORKBENCH_CONFIG.defaultView,false);
+}
+
+// Source: js/events.js
+function exportData(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download=`${WORKBENCH_CONFIG.exportPrefix}-${today()}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast('数据已导出');
+}
+function completeReview(id){
+  const item=state.reviews.find(entry=>entry.id===id);if(!item)return;
+  const gaps={weak:3,medium:7,strong:14};item.lastReviewDate=today();item.nextReviewDate=shiftDate(gaps[item.mastery]||7);persist();renderAll();showToast(`已完成复习，下次日期可继续编辑`);
+}
+function addMistakeToReview(id){
+  const mistake=state.mistakes.find(item=>item.id===id);if(!mistake||mistake.reviewId)return;
+  const review={id:uid('review'),subjectId:mistake.subjectId,title:mistake.title,source:mistake.source,mastery:'weak',lastReviewDate:mistake.lastAttemptDate,nextReviewDate:mistake.nextReviewDate,result:'由错题记录创建，等待再次作答。',note:mistake.correctIdea,sourceType:'mistake',sourceId:mistake.id};
+  state.reviews.push(review);mistake.reviewId=review.id;mistake.status='reviewing';persist();renderAll();showToast('错题已加入复习队列');
+}
+
+document.addEventListener('click',event=>{
+  if(handleMobileNavigationBackdrop(event))return;
+  const button=event.target.closest('button');if(!button)return;
+  if(button.hasAttribute('data-menu-toggle')){toggleMobileMenu(button);return}
+  if(button.dataset.viewTarget){showView(button.dataset.viewTarget);return}
+  if(button.dataset.closeModal){closeModal(button.dataset.closeModal);return}
+  if(button.dataset.editor){openEditor(button.dataset.editor,button.dataset.id||null);return}
+  if(button.id==='globalQuickButton'||button.hasAttribute('data-menu-quick')){openModal('quickModal');return}
+  if(button.id==='editorDelete'){try{deleteEditor()}catch(error){showToast(error.message||'无法删除')}return}
+  if(button.dataset.setStage){state.stages.forEach(stage=>{if(stage.id===button.dataset.setStage)stage.status='active';else if(stage.status==='active')stage.status='upcoming'});state.profile.currentStageId=button.dataset.setStage;persist();renderAll();showToast('当前阶段已切换');return}
+  if(button.dataset.taskToggle){const task=taskFor(button.dataset.taskToggle);if(!task)return;task.status=task.status==='done'?'open':'done';if(task.status==='done')task.actualAmount=Math.max(Number(task.actualAmount||0),Number(task.targetAmount||0));persist();renderAll();showToast(task.status==='done'?'任务已完成':'任务已恢复');return}
+  if(button.dataset.startFocus){const task=taskFor(button.dataset.startFocus);if(task)openEditor('focus',null,{taskId:task.id,date:today(),actualAmount:0});return}
+  if(button.dataset.reviewComplete){completeReview(button.dataset.reviewComplete);return}
+  if(button.dataset.mistakeReview){addMistakeToReview(button.dataset.mistakeReview);return}
+  if(button.dataset.mistakeResolve){const item=state.mistakes.find(entry=>entry.id===button.dataset.mistakeResolve);if(!item)return;item.status=item.status==='resolved'?'open':'resolved';persist();renderAll();showToast(item.status==='resolved'?'错题已标记解决':'错题已恢复处理');return}
+  if(button.dataset.mockMistake){const mock=mockFor(button.dataset.mockMistake);if(mock)openEditor('mistake',null,{mockId:mock.id,subjectId:mock.subjectId,source:`${mock.title} · 错题`});return}
+  if(button.dataset.mobileNavigationMode){if(setMobileNavigationMode(button.dataset.mobileNavigationMode)){renderAll();showToast('移动导航方式已保存')}return}
+  if(button.dataset.themeChoice){state.settings.theme=button.dataset.themeChoice;persist();renderAll();showToast('主题已保存');return}
+  if(button.dataset.action==='export-data'){exportData();return}
+  if(button.dataset.action==='import-data'){$('#importInput').click();return}
+  if(button.dataset.action==='clear-data'&&window.confirm('确定清空全部数据吗？清空后刷新仍会保持为空，建议先导出备份。')){const settings={...state.settings};state=emptyWorkbenchState();state.settings={...state.settings,...settings};storageRecoveryRequired=false;persist(true);renderNavigation();renderAll();showToast('全部数据已清空');return}
+  if(button.dataset.action==='reset-data'&&window.confirm('确定恢复初始内容吗？当前本机记录将被替换，建议先导出备份。')){state=seededState();storageRecoveryRequired=false;persist(true);renderNavigation();renderAll();showToast('已恢复初始内容');return}
+});
+
+document.addEventListener('click',event=>{const modal=event.target.closest('.v2-modal');if(modal&&event.target===modal)closeModal(modal.id)});
+$('#editorForm').addEventListener('submit',event=>{event.preventDefault();try{submitEditor(event.currentTarget)}catch(error){showToast(error.message||'保存失败')}});
+app.addEventListener('change',event=>{
+  const target=event.target;
+  if(target.dataset.taskFilter==='subject'){taskSubjectFilter=target.value;renderTasks();return}
+  if(target.dataset.taskFilter==='status'){taskStatusFilter=target.value;renderTasks();return}
+  if(target.hasAttribute('data-mistake-filter')){mistakeStatusFilter=target.value;renderMistakes();return}
+  if(target.dataset.profileField){const key=target.dataset.profileField;state.profile[key]=target.type==='checkbox'?target.checked:target.value.trim();persist();renderAll();showToast('目标资料已保存');return}
+  if(target.id==='importInput'&&target.files?.[0]){
+    const reader=new FileReader();reader.onload=()=>{try{replaceState(JSON.parse(reader.result));showToast('备份已恢复')}catch(error){console.error(error);showToast(error.message||'无法读取备份')}finally{target.value=''}};reader.readAsText(target.files[0]);
+  }
+});
+document.addEventListener('keydown',event=>{
+  const open=$('.v2-modal.open');
+  if(event.key==='Escape'&&open){closeModal(open.id);return}
+  if(handleMobileNavigationKeydown(event))return;
+  if(event.key==='Tab'&&open){const focusable=$$('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled])',open).filter(item=>item.offsetParent!==null);if(!focusable.length)return;const first=focusable[0],last=focusable.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}
+});
+window.addEventListener('storage',event=>{if(event.key===STORAGE_KEY&&event.newValue){try{state=normalizeState(JSON.parse(event.newValue));renderNavigation();renderAll()}catch(error){console.warn('忽略无效的跨标签页数据',error)}}});
+
+// Source: js/bootstrap.js
+renderNavigation();
+renderAll();
+if(loadStateWarning)showToast(loadStateWarning);
+})();
+  </script>
+<!-- GENERATED ICON SPRITE：运行 node source/add-icon.mjs <icon-name> 更新。许可见 LUCIDE_LICENSE.txt。 -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+  <symbol id="lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+  <symbol id="lucide-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0" /><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></symbol>
+  <symbol id="lucide-bike" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5" /><circle cx="5.5" cy="17.5" r="3.5" /><circle cx="15" cy="5" r="1" /><path d="M12 17.5V14l-3-3 4-3 2 3h2" /></symbol>
+  <symbol id="lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></symbol>
+  <symbol id="lucide-book-open-text" viewBox="0 0 24 24"><path d="M12 5v16" /><path d="M16 13h2" /><path d="M16 9h2" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /><path d="M6 13h2" /><path d="M6 9h2" /></symbol>
+  <symbol id="lucide-calendar-check" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="m9 15 2 2 4-4" /></symbol>
+  <symbol id="lucide-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></symbol>
+  <symbol id="lucide-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+  <symbol id="lucide-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /></symbol>
+  <symbol id="lucide-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></symbol>
+  <symbol id="lucide-circle-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M17 12h.01" /><path d="M12 12h.01" /><path d="M7 12h.01" /></symbol>
+  <symbol id="lucide-circle-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8 12h8" /><path d="M12 8v8" /></symbol>
+  <symbol id="lucide-circle-question-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></symbol>
+  <symbol id="lucide-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></symbol>
+  <symbol id="lucide-download" viewBox="0 0 24 24"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></symbol>
+  <symbol id="lucide-dumbbell" viewBox="0 0 24 24"><path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /><path d="m2.5 21.5 1.4-1.4" /><path d="m20.1 3.9 1.4-1.4" /><path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /><path d="m9.6 14.4 4.8-4.8" /></symbol>
+  <symbol id="lucide-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></symbol>
+  <symbol id="lucide-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" /><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" /><path d="M16 17h4" /><path d="M4 13h4" /></symbol>
+  <symbol id="lucide-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
+  <symbol id="lucide-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+  <symbol id="lucide-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></symbol>
+  <symbol id="lucide-layers-2" viewBox="0 0 24 24"><path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z" /><path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845" /></symbol>
+  <symbol id="lucide-library-big" viewBox="0 0 24 24"><rect width="8" height="18" x="3" y="3" rx="1" /><path d="M7 3v18" /><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z" /></symbol>
+  <symbol id="lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></symbol>
+  <symbol id="lucide-mic-vocal" viewBox="0 0 24 24"><path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12" /><path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5" /><circle cx="16" cy="7" r="5" /></symbol>
+  <symbol id="lucide-newspaper" viewBox="0 0 24 24"><path d="M15 18h-5" /><path d="M18 14h-8" /><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /><rect width="8" height="4" x="10" y="6" rx="1" /></symbol>
+  <symbol id="lucide-notebook-pen" viewBox="0 0 24 24"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></symbol>
+  <symbol id="lucide-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+  <symbol id="lucide-party-popper" viewBox="0 0 24 24"><path d="M5.8 11.3 2 22l10.7-3.79" /><path d="M4 3h.01" /><path d="M22 8h.01" /><path d="M15 2h.01" /><path d="M22 20h.01" /><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10" /><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17" /><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7" /><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z" /></symbol>
+  <symbol id="lucide-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></symbol>
+  <symbol id="lucide-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+  <symbol id="lucide-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+  <symbol id="lucide-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol>
+  <symbol id="lucide-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></symbol>
+  <symbol id="lucide-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+  <symbol id="lucide-shopping-bag" viewBox="0 0 24 24"><path d="M16 10a4 4 0 0 1-8 0" /><path d="M3.103 6.034h17.794" /><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></symbol>
+  <symbol id="lucide-soup" viewBox="0 0 24 24"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z" /><path d="M7 21h10" /><path d="M19.5 12 22 6" /><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62" /><path d="M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62" /><path d="M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62" /></symbol>
+  <symbol id="lucide-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></symbol>
+  <symbol id="lucide-square-check-big" viewBox="0 0 24 24"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344" /><path d="m9 11 3 3L22 4" /></symbol>
+  <symbol id="lucide-stretch-horizontal" viewBox="0 0 24 24"><rect width="20" height="6" x="2" y="4" rx="2" /><rect width="20" height="6" x="2" y="14" rx="2" /></symbol>
+  <symbol id="lucide-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></symbol>
+  <symbol id="lucide-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /><line x1="12" x2="15" y1="14" y2="11" /><circle cx="12" cy="14" r="8" /></symbol>
+  <symbol id="lucide-train-front" viewBox="0 0 24 24"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1" /><path d="m9 15-1-1" /><path d="m15 15 1-1" /><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z" /><path d="m8 19-2 3" /><path d="m16 19 2 3" /></symbol>
+  <symbol id="lucide-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+  <symbol id="lucide-type" viewBox="0 0 24 24"><path d="M12 4v16" /><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" /><path d="M9 20h6" /></symbol>
+  <symbol id="lucide-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol>
+  <symbol id="lucide-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+  <symbol id="lucide-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></symbol>
+  <symbol id="lucide-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+  <symbol id="lucide-brain" viewBox="0 0 24 24"><path d="M12 18V5" /><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" /><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" /><path d="M18 18a4 4 0 0 0 2-7.464" /><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517" /><path d="M6 18a4 4 0 0 1-2-7.464" /><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" /></symbol>
+  <symbol id="lucide-chart-no-axes-column-increasing" viewBox="0 0 24 24"><path d="M5 21v-6" /><path d="M12 21V9" /><path d="M19 21V3" /></symbol>
+  <symbol id="lucide-list-checks" viewBox="0 0 24 24"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></symbol>
+  <symbol id="lucide-file-chart-column" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M8 18v-1" /><path d="M12 18v-6" /><path d="M16 18v-3" /></symbol>
+  <symbol id="lucide-clock-3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6h4" /></symbol>
+  <symbol id="lucide-repeat-2" viewBox="0 0 24 24"><path d="m2 9 3-3 3 3" /><path d="M13 18H7a2 2 0 0 1-2-2V6" /><path d="m22 15-3 3-3-3" /><path d="M11 6h6a2 2 0 0 1 2 2v10" /></symbol>
+  <symbol id="lucide-calendar-range" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M16 2v3" /><path d="M3 9h18" /><path d="M8 2v3" /><path d="M17 13h-6" /><path d="M13 17H7" /><path d="M7 13h.01" /><path d="M17 17h.01" /></symbol>
+</svg>
+</body>
+</html>
